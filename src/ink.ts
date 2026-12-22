@@ -7,6 +7,8 @@ export class Ink {
 	#strokes: Stroke[]
 	#next = 0
 	#at = 0
+	#wiped = 0
+	#eraser: SVGElement
 
 	constructor(svg: SVGSVGElement) {
 		this.svg = svg
@@ -14,6 +16,7 @@ export class Ink {
 			const [start = 0, length = 0] = element.dataset.t!.split(' ').map(Number)
 			return { element, start, end: start + length, filled: 'fill' in element.dataset }
 		})
+		this.#eraser = svg.querySelector<SVGElement>('.eraser')!
 		this.total = this.#strokes.at(-1)?.end ?? 0
 	}
 
@@ -21,6 +24,7 @@ export class Ink {
 	clear() {
 		for (const { element } of this.#strokes) element.style.visibility = 'hidden'
 		this.#at = this.#next = 0
+		this.erase(0)
 	}
 
 	/** The finished drawing. */
@@ -28,9 +32,19 @@ export class Ink {
 		for (const { element } of this.#strokes) element.removeAttribute('style')
 		this.#at = this.total
 		this.#next = this.#strokes.length
+		this.erase(0)
 	}
 
 	get at() { return this.#at }
+	get wiped() { return this.#wiped }
+
+	/** Rubs out part of the drawing, from 0 to 1. Leaves a damp smear that dries to clean white. */
+	erase(part: number) {
+		this.#wiped = part
+		this.#eraser.setAttribute('visibility', part ? 'visible' : 'hidden')
+		this.#eraser.style.strokeDasharray = `${part} 2`
+		this.#eraser.style.stroke = `color-mix(in srgb, #fff ${part * 100}%, #ececf0)`
+	}
 
 	/** Moves the pen forward to a moment on the timeline, in ms. */
 	seek(at: number) {
@@ -63,9 +77,11 @@ export class Ink {
 }
 
 /** Fetches a finished drawing as an element that can be animated. */
-export async function fetchInk(file: string, signal: AbortSignal) {
+export async function fetchInk(file: string, signal?: AbortSignal) {
 	const response = await fetch(file, { signal })
 	if (!response.ok) throw new Error(`${response.status} ${file}`)
 	const { documentElement } = new DOMParser().parseFromString(await response.text(), 'image/svg+xml')
-	return new Ink(document.importNode(documentElement, true) as unknown as SVGSVGElement)
+	const ink = new Ink(document.importNode(documentElement, true) as unknown as SVGSVGElement)
+	ink.finish()
+	return ink
 }

@@ -1,5 +1,7 @@
 let latest: ViewTransition | undefined
 
+export const skipSlide = () => latest?.skipTransition()
+
 /**
  * Applies a change to the wall and slides the cards to their new places.
  * Only cards on screen before or after take part: naming all of them costs Chrome over 100 ms.

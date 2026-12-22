@@ -1,6 +1,5 @@
 import { createSignal, For, onSettled, Show, useContext } from 'solid-js'
-import { about, drawings, fileOf, readable, type Drawing } from './drawings.ts'
-import { fetchInk } from './ink.ts'
+import { about, drawings, fileOf, readable, shareOf, type Item } from './drawings.ts'
 import { drawingHref } from './routes.ts'
 import { SiteContext } from './site.ts'
 
@@ -14,11 +13,9 @@ export default function Wall() {
 				<For each={drawings}>
 					{drawing => (
 						<>
-							<Card drawing={drawing} hidden={!site.listed().includes(drawing)} greets={drawing === site.greeting} />
+							<Card item={drawing} label={readable(drawing.name)} hidden={!site.listed().includes(drawing)} greets={drawing === site.greeting} />
 							<Show when={drawing === ABOUT_AFTER}>
-								<a class="card" href="/about" hidden={site.tag() !== undefined} style={{ '--share': share(about) }}>
-									<img src={fileOf('about')} width={about.width} height={about.height} alt="About this site" loading="lazy" />
-								</a>
+								<Card item={about} label="About this site" hidden={site.tag() !== undefined} />
 							</Show>
 						</>
 					)}
@@ -28,46 +25,33 @@ export default function Wall() {
 	)
 }
 
-function Card(props: { drawing: Drawing, hidden: boolean, greets: boolean }) {
+function Card(props: { item: Item, label: string, hidden: boolean, greets?: boolean }) {
+	const { scene } = useContext(SiteContext)
 	const [greeting, setGreeting] = createSignal(() => props.greets)
 	let card!: HTMLAnchorElement
 
 	onSettled(() => {
 		if (!props.greets) return
 		const controller = new AbortController()
-		drawItself(card, fileOf(props.drawing.name), controller.signal).finally(() => setGreeting(false))
+		void scene.greet(card, props.item, controller.signal).then(() => setGreeting(false))
 		return () => controller.abort()
 	})
 
 	return (
 		<a
 			ref={card}
-			class={['card', { featured: props.drawing.featured, greeting: greeting() }]}
-			href={drawingHref(props.drawing.name)}
+			class={['card', { featured: props.item.featured, greeting: greeting() }]}
+			href={drawingHref(props.item.name)}
 			hidden={props.hidden}
-			style={{ '--share': share(props.drawing) }}
+			style={{ '--share': `${(shareOf(props.item) * 100).toFixed(2)}%` }}
 		>
 			<img
-				src={fileOf(props.drawing.name)}
-				width={props.drawing.width}
-				height={props.drawing.height}
-				alt={readable(props.drawing.name)}
+				src={fileOf(props.item.name)}
+				width={props.item.width}
+				height={props.item.height}
+				alt={props.label}
 				loading={props.greets ? 'eager' : 'lazy'}
 			/>
 		</a>
 	)
-}
-
-/** Drawings keep their relative size: 1000 units would fill 126% of a card. */
-const share = ({ width, height }: { width: number, height: number }) => `${Math.min(.126 * width, 90, 90 * width / height).toFixed(2)}%`
-
-/** Plays a drawing on top of its hidden image, then leaves. */
-async function drawItself(card: HTMLElement, file: string, signal: AbortSignal) {
-	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-	const ink = await fetchInk(file, signal)
-	ink.svg.ariaHidden = 'true'
-	ink.clear()
-	card.append(ink.svg)
-	await ink.draw(signal)
-	ink.svg.remove()
 }

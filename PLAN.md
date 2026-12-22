@@ -85,9 +85,8 @@ Each step ends with something that can be checked.
    The nine drawings with an ampersand are skipped: the alphabet has a real one, the font has a looped plus sign.
 3. **Wall (done).** Grid, permanent bar, filter, and the latest drawing drawing itself.
    *Checked by* `pnpm test:browser`, which builds the site and drives it in Chrome, including without JavaScript and with reduced motion.
-   Until step 4, clicking a card changes the address and reloads the wall.
-4. **Board.** Opening, closing, previous/next, swipe, keyboard, back button and direct links.
-   *Done when* the prototype's test scenarios pass in Chrome, including closing mid-drawing and mid-wipe.
+4. **Board (done).** Opening, closing, previous/next, swipe, keyboard, back button and direct links.
+   *Checked by* browser tests for each of these, including closing while opening, drawing and wiping, and by looking for jumps frame by frame.
 5. **Being found.** Page titles, share images, feed and sitemap.
    *Done when* a shared link shows the drawing and every address in the sitemap answers 200.
 6. **Going live.** Dockerfile, the shared Hive deployment workflow and the Hive app.

@@ -21,6 +21,16 @@
 
 body {
 	margin: 0;
+	background: var(--wall);
+}
+
+/* The wall stays where it is behind the board. */
+:root:has(.board:not([hidden])) {
+	overflow: hidden;
+}
+
+:root:has(.board.ready) {
+	background: #fff;
 }
 
 a {
@@ -58,6 +68,7 @@ button {
 
 	.arrow {
 		stroke: var(--pen);
+		transition: stroke .6s;
 	}
 }
 
@@ -235,6 +246,10 @@ button {
 		grid-area: span var(--first) / span var(--first);
 	}
 
+	&.lifted {
+		visibility: hidden;
+	}
+
 	&:hover {
 		z-index: 1;
 		scale: 1.02;
@@ -287,6 +302,131 @@ button {
 
 ::view-transition-old(.card):only-child {
 	animation-duration: .2s;
+}
+
+/* The board */
+.board {
+	position: fixed;
+	inset: 0;
+	z-index: 3;
+	outline: 0;
+	touch-action: pan-y pinch-zoom;
+
+	.icon,
+	.credit {
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity .2s, visibility .2s;
+	}
+
+	&.ready :is(.icon, .credit) {
+		opacity: 1;
+		visibility: visible;
+	}
+}
+
+.sheet {
+	position: absolute;
+	inset: 0;
+	background: #fff;
+	box-shadow: 0 10px 40px #4b2d6540;
+	transform-origin: 0 0;
+}
+
+.stage {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+
+	svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: visible;
+		transform-origin: 0 0;
+	}
+
+	text {
+		pointer-events: auto;
+		user-select: text;
+	}
+
+	::selection {
+		background: #ffd84d;
+	}
+
+	img {
+		position: absolute;
+		inset: 60px 84px;
+		width: calc(100% - 168px);
+		height: calc(100% - 120px);
+		object-fit: contain;
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation: appear 0s 4s backwards;
+		}
+	}
+}
+
+.icon {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	color: #8a8191;
+
+	svg {
+		width: 26px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	&:hover {
+		color: var(--ink);
+	}
+
+	&.close {
+		top: 8px;
+		right: 10px;
+	}
+
+	&.newer {
+		left: 10px;
+	}
+
+	&.older {
+		right: 10px;
+	}
+
+	&:not(.close) {
+		top: calc(50% - 24px);
+
+		@media (width < 760px) {
+			top: auto;
+			bottom: calc(10px + env(safe-area-inset-bottom));
+		}
+	}
+}
+
+.credit {
+	position: absolute;
+	inset: auto 64px calc(14px + env(safe-area-inset-bottom));
+	margin: 0;
+	min-height: 40px;
+	align-content: center;
+	color: var(--soft);
+	font-size: 15px;
+	text-align: center;
+	text-wrap: balance;
+
+	a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
 }
 
 .missing {
