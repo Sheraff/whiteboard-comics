@@ -72,9 +72,9 @@ Solid owns the page and its state. `scene.ts` and `drawing.ts` are plain TypeScr
 
 Each step ends with something that can be checked.
 
-1. **Clean start.** Create `main` from `v2` for its history, remove all of the old app's code and move the drawings, alphabet and list into place. Set up Solid, Vite, TypeScript and Vitest.
+1. **Clean start (done).** Create `main` from `v2` for its history, remove all of the old app's code and move the drawings, alphabet and list into place. Set up Solid, Vite, TypeScript and Vitest.
    *Done when* an empty server-rendered page builds, type-checks and runs.
-2. **Drawings.** Write `pnpm drawings`. Redraw `&`, `{`, `}`, `'` and `"`, whose shapes differ from the font.
+2. **Drawings.** Write `pnpm drawings`, replacing `prototype/build.ts`, which no longer runs because its inputs moved. The prototype page itself still works. Redraw `&`, `{`, `}`, `'` and `"`, whose shapes differ from the font.
    *Done when* all 191 finished drawings match the raw font text within a set pixel tolerance, checked by a test.
 3. **Wall.** Grid, permanent bar, filter, and the latest drawing drawing itself.
    *Done when* `/` and `/?tag=money` arrive complete from the server and the filter animates.
@@ -106,7 +106,7 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 
 ## Before going live
 
-- [ ] **Point `comics.sheraff.dev` at bee.**
+- [x] **Address:** `comics.sheraff.dev`, which already resolves to bee.
 - [ ] **Revoke the CloudConvert key.** It is in the public history of `master`.
 - [ ] **Make `main` the default branch on GitHub.** Keep `master`: it holds the only complete set of Illustrator files in this repo.
 - [ ] **Write the About text.** The prototype's is a placeholder.

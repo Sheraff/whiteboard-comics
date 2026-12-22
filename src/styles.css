@@ -1,0 +1,16 @@
+:root {
+	color-scheme: light;
+	--wall: #f8f4fd;
+	--ink: #17131a;
+	background: var(--wall);
+	color: var(--ink);
+	font: 17px/1.4 'Permanent Marker', cursive;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+}

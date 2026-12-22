@@ -1,0 +1,36 @@
+{
+	"name": "whiteboard-comics",
+	"private": true,
+	"version": "3.0.0",
+	"type": "module",
+	"imports": {
+		"#/*": "./src/*"
+	},
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"start": "node dist/server/node.js",
+		"check": "tsc",
+		"test": "vitest run"
+	},
+	"packageManager": "pnpm@12.29.0",
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "26.14.0",
+			"onFail": "download"
+		}
+	},
+	"dependencies": {
+		"@fontsource/permanent-marker": "^5.3.1",
+		"@solidjs/web": "^2.0.6",
+		"solid-js": "^2.0.6"
+	},
+	"devDependencies": {
+		"@solidjs/vite-plugin": "^3.0.1",
+		"@types/node": "^26.6.12",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.5",
+		"vitest": "^5.1.2"
+	}
+}
