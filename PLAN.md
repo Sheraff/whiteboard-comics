@@ -57,11 +57,12 @@ drawings/
   source/        Illustrator exports (today's graphs/)
   alphabet/      pen-drawn characters
   list.tsv       dates, tags, credits (today's data/graph_list.tsv)
-  ready/         generated: finished SVGs, share images, index
+  ready/         generated: finished SVGs, light versions for the page, index
 scripts/
   drawings.ts    source -> ready
 src/
   App.tsx        wall and board, always mounted together
+  InPage.tsx     the first cards' drawings, rendered by the server only
   Wall.tsx  Bar.tsx  Logo.tsx  Board.tsx
   site.ts        the address bar as state: route, filter, listed drawings
   routes.ts      URL <-> route
@@ -123,5 +124,5 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 
 ## After going live
 
-- [ ] **Loading.** Empty cards appear first and the graphs follow (156 ms, then 401 ms, at 10 Mbps). Putting the alphabet and the first 16 or so cards inside the page would cost about 40 KB and save about 200 KB of separate files, so cards and graphs would appear together. The strokes of the drawing that greets visitors could come along too.
+- [x] **Loading.** The first 40 cards come inside the page: their letters refer to one shared alphabet, and `<NoHydration>` keeps them out of the script. The first paint has no empty cards. The complete files of those cards are fetched once the page is idle, so that opening one stays instant.
 - [ ] **Contact.** The About board links to GitHub issues, since `contact@whiteboard-comics.com` stopped working with its domain.

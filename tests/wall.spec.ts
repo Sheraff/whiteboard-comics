@@ -9,7 +9,7 @@ test.describe('without JavaScript', () => {
 	test('the wall and its filters come from the server', async ({ page }) => {
 		await page.goto('/')
 		await expect(cards(page)).toHaveCount(192)
-		await expect(page.locator('.greeting img')).toBeVisible()
+		await expect(page.locator('.greeting svg')).toBeVisible({ timeout: 6000 })
 		await page.goto('/?tag=money')
 		await expect(cards(page)).toHaveCount(19)
 	})
@@ -18,10 +18,34 @@ test.describe('without JavaScript', () => {
 test('the latest drawing draws itself, then becomes an ordinary card', async ({ page }) => {
 	await page.goto('/')
 	const latest = cards(page).first()
+	const hidden = () => latest.locator('svg').evaluate(svg => svg.querySelectorAll('[style*="hidden"]').length)
+	expect(await hidden()).toBeGreaterThan(5)
+	await expect(latest).not.toHaveClass(/greeting/, { timeout: 10_000 })
+	expect(await hidden()).toBe(0)
 	await expect(latest.locator('svg')).toBeVisible()
-	await expect(latest.locator('img')).toBeHidden()
-	await expect(latest.locator('svg')).toHaveCount(0, { timeout: 10_000 })
-	await expect(latest.locator('img')).toBeVisible()
+})
+
+test('cards glide all the way to their new place', async ({ page }) => {
+	await page.goto('/')
+	await page.evaluate(() => scrollTo(0, 250))
+	const result = page.evaluate(() => new Promise<{ planned: number, played: number }>(resolve => {
+		const start = document.startViewTransition.bind(document)
+		document.startViewTransition = change => {
+			const transition = start(change)
+			void transition.ready.then(async () => {
+				const from = performance.now()
+				const planned = Math.max(...document.getAnimations().map(animation => Number(animation.effect!.getComputedTiming().endTime)))
+				await transition.finished
+				resolve({ planned, played: performance.now() - from })
+			})
+			return transition
+		}
+	}))
+	await openFilter(page)
+	await page.getByRole('link', { name: 'morality 79' }).click()
+	const { planned, played } = await result
+	expect(planned).toBeGreaterThanOrEqual(450)
+	expect(played).toBeGreaterThan(planned - 30)
 })
 
 test('filtering happens in place, and the back button undoes it', async ({ page }) => {
@@ -29,7 +53,7 @@ test('filtering happens in place, and the back button undoes it', async ({ page 
 	await page.evaluate(() => { document.body.dataset.same = 'page' })
 	await page.evaluate(() => scrollTo(0, 1500))
 	await openFilter(page)
-	await page.getByRole('link', { name: 'money 19' }).click()
+	await page.getByRole('link', { name: 'money 19' }).evaluate((link: HTMLElement) => link.click()) // Playwright's own click scrolls the page
 	await expect(page).toHaveURL('/?tag=money')
 	await expect(cards(page)).toHaveCount(19)
 	await expect(page.getByRole('link', { name: 'About this site' })).toBeHidden()
@@ -73,6 +97,6 @@ test('nothing is wider than a phone', async ({ page }) => {
 test('with reduced motion, the latest drawing is simply there', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await page.goto('/')
-	await expect(cards(page).first().locator('img')).toBeVisible()
-	await expect(page.locator('.card svg')).toHaveCount(0)
+	await expect(cards(page).first().locator('svg')).toBeVisible()
+	await expect(page.locator('.card [style*="hidden"]')).toHaveCount(0)
 })

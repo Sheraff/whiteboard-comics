@@ -2,6 +2,7 @@ import { httpStatus, useHead } from '@solidjs/web'
 import { createMemo, Show } from 'solid-js'
 import Bar from './Bar.tsx'
 import Board from './Board.tsx'
+import { fileOf } from './drawings.ts'
 import { metaOf, NAME } from './meta.ts'
 import { createSite, SiteContext } from './site.ts'
 import Wall from './Wall.tsx'
@@ -9,6 +10,8 @@ import Wall from './Wall.tsx'
 export default function App() {
 	const site = createSite()
 	const meta = createMemo(() => metaOf(site.route()))
+	// Someone followed a link to a drawing: fetch its strokes along with the script.
+	if (site.first) useHead({ tag: 'link', props: { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: fileOf(site.first.name) } })
 	useHead(() => [
 		{ tag: 'title', props: { children: meta().title } },
 		{ tag: 'meta', props: { name: 'description', content: meta().description } },

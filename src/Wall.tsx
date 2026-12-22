@@ -1,5 +1,6 @@
 import { createSignal, For, onSettled, Show, useContext } from 'solid-js'
 import { about, drawings, fileOf, readable, shareOf, type Item } from './drawings.ts'
+import { InPage, Letters } from './InPage.tsx'
 import { drawingHref } from './routes.ts'
 import { SiteContext } from './site.ts'
 
@@ -9,6 +10,7 @@ export default function Wall() {
 	const site = useContext(SiteContext)
 	return (
 		<main class="wall">
+			<Show when={site.inPage.size}><Letters /></Show>
 			<div class="grid">
 				<For each={drawings}>
 					{drawing => (
@@ -26,7 +28,7 @@ export default function Wall() {
 }
 
 function Card(props: { item: Item, label: string, hidden: boolean, greets?: boolean }) {
-	const { scene } = useContext(SiteContext)
+	const { scene, inPage } = useContext(SiteContext)
 	const [greeting, setGreeting] = createSignal(() => props.greets)
 	let card!: HTMLAnchorElement
 
@@ -45,13 +47,12 @@ function Card(props: { item: Item, label: string, hidden: boolean, greets?: bool
 			hidden={props.hidden}
 			style={{ '--share': `${(shareOf(props.item) * 100).toFixed(2)}%` }}
 		>
-			<img
-				src={fileOf(props.item.name)}
-				width={props.item.width}
-				height={props.item.height}
-				alt={props.label}
-				loading={props.greets ? 'eager' : 'lazy'}
-			/>
+			<Show
+				when={inPage.has(props.item)}
+				fallback={<img src={fileOf(props.item.name)} width={props.item.width} height={props.item.height} alt={props.label} loading="lazy" />}
+			>
+				<InPage item={props.item} label={props.label} complete={props.greets} />
+			</Show>
 		</a>
 	)
 }

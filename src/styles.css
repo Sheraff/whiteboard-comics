@@ -12,6 +12,7 @@
 	color: var(--ink);
 	font: 17px/1.4 'Permanent Marker', cursive;
 	scrollbar-gutter: stable;
+	overflow-anchor: none; /* the site puts the scroll back itself */
 }
 
 * {
@@ -130,7 +131,6 @@ button {
 	box-shadow: 0 12px 40px var(--shade);
 	opacity: 0;
 	translate: 0 -10px;
-	view-transition-name: tags;
 	transition: translate .22s ease-out, opacity .22s, display .22s allow-discrete, overlay .22s allow-discrete;
 
 	> div {
@@ -268,15 +268,19 @@ button {
 
 /* The latest drawing is about to draw itself. If the script never comes, show it anyway. */
 @media (prefers-reduced-motion: no-preference) {
-	.greeting {
-		img {
-			animation: appear 0s 4s backwards;
-		}
-
-		&:has(svg) img {
-			visibility: hidden;
-		}
+	.greeting svg {
+		animation: appear 0s 4s backwards;
 	}
+}
+
+.complete {
+	display: contents;
+}
+
+.letters {
+	position: absolute;
+	width: 0;
+	height: 0;
 }
 
 @keyframes appear {
@@ -289,6 +293,16 @@ button {
 .card[data-moving] {
 	view-transition-name: match-element;
 	view-transition-class: card;
+}
+
+/* The menu has to be gone before the cards move: Chrome cancels the whole
+   animation when something that takes part in it disappears. */
+#tags:popover-open {
+	view-transition-name: tags;
+}
+
+:root:active-view-transition #tags:not(:popover-open) {
+	transition: none;
 }
 
 ::view-transition {

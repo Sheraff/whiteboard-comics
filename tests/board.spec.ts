@@ -140,12 +140,14 @@ test('a shared link opens on the board, and closing it reveals the wall around i
 
 test('the latest drawing carries on when it is opened while drawing itself', async ({ page }) => {
 	await page.goto('/')
-	await expect(page.locator('.card svg')).toBeVisible()
+	await expect(page.locator('.greeting')).toBeVisible()
 	await page.waitForTimeout(700)
 	await page.locator('.card').first().click()
 	await expect(board(page)).toHaveClass(/ready/)
-	await expect(page.locator('.card svg')).toHaveCount(0)
 	await expect(drawings(page)).toHaveCount(1)
+	await page.keyboard.press('Escape')
+	await expectWall(page)
+	await expect(page.locator('.card [style*="hidden"]')).toHaveCount(0)
 })
 
 test('credits, with and without a link', async ({ page }) => {

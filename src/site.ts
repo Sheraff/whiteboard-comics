@@ -5,6 +5,9 @@ import { parse, type Route } from './routes.ts'
 import { createScene } from './scene.ts'
 import { slide } from './slide.ts'
 
+/** Enough for a 27-inch screen. */
+const FIRST_SCREEN = 40
+
 /** The address bar is the state: everything here follows from it. */
 export function createSite() {
 	const start = new URL(isServer ? getRequestEvent()!.request.url : location.href)
@@ -20,10 +23,7 @@ export function createSite() {
 		if (now.page === 'wall') return now.tag
 		return previous && open()?.tags?.includes(previous) ? previous : undefined
 	})
-	const listed = createMemo(() => {
-		const wanted = tag()
-		return wanted ? drawings.filter(drawing => drawing.tags.includes(wanted)) : drawings
-	})
+	const listed = createMemo(() => listedFor(tag()))
 
 	const position = createMemo(() => listed().findIndex(drawing => drawing === open()))
 	const first = itemOf(parse(start))
@@ -57,6 +57,8 @@ export function createSite() {
 
 	const arrival = parse(start)
 	return {
+		/** The cards that came inside the page, because they are likely on the first screen. */
+		inPage: new Set<Item>(arrival.page === 'wall' ? [...arrival.tag ? [] : [about], ...listedFor(arrival.tag).slice(0, FIRST_SCREEN)] : []),
 		route,
 		open,
 		tag,
@@ -67,9 +69,11 @@ export function createSite() {
 		/** The drawing this page was opened on. */
 		first,
 		/** The drawing that draws itself when someone lands on the wall. */
-		greeting: arrival.page === 'wall' ? drawings.find(drawing => !arrival.tag || drawing.tags.includes(arrival.tag)) : undefined,
+		greeting: arrival.page === 'wall' ? listedFor(arrival.tag)[0] : undefined,
 	}
 }
+
+const listedFor = (tag: string | undefined) => tag ? drawings.filter(drawing => drawing.tags.includes(tag)) : drawings
 
 const itemOf = (route: Route): Item | undefined => route.page === 'drawing' ? route.drawing : route.page === 'about' ? about : undefined
 

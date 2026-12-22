@@ -16,6 +16,15 @@ type Alphabet = Record<string, Glyph>
 /** What the site knows about a drawing without opening its file. */
 export type Drawing = Entry & Facts
 export type Index = { drawings: Drawing[], about: Facts }
+/** What the server puts inside the page, so that the first cards need no request of their own. */
+export type InPage = {
+	/** The shape of every letter, shared by all cards. */
+	alphabet: string
+	/** Each drawing without its masks, timing and text. */
+	cards: Record<string, string>
+	/** The complete file of each drawing that can greet a visitor: the latest one, and the latest of each tag. */
+	greetings: Record<string, string>
+}
 type Facts = {
 	width: number
 	height: number
@@ -218,6 +227,34 @@ export async function openPage() {
 	return Object.assign(page, { [Symbol.asyncDispose]: () => browser.close() }) as Page & AsyncDisposable
 }
 
+/**
+ * A drawing for its card only, as small as possible. Letters become plain shapes:
+ * the pen strokes fill their masks completely, so the masks alone look the same.
+ */
+function lighten(svg: string, letters: Map<string, Set<string>>) {
+	for (const [, letter, shape] of svg.matchAll(/<clipPath id="[^"-]+-([^"]+)\dc"><path d="([^"]+)"/g))
+		letters.set(letter!, (letters.get(letter!) ?? new Set()).add(shape!))
+	const short = (text: string) => text.replace(/-?\d+\.\d+/g, number => String(Number(Number(number).toFixed(1))))
+	let colour = ''
+	return svg
+		.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '')
+		.replace(/<defs>[\s\S]*?<\/defs>/, '')
+		.replace(/<g class="text"[\s\S]*?<\/g>/, '')
+		.replace(/<path class="eraser"[^>]*>/, '')
+		.replace(/ (data-t|data-fill|pathLength)="[^"]*"/g, '')
+		.split('\n')
+		.map(line => {
+			const [, letter, piece, pen, place] = line.match(/^<use href="#[^"-]+-([^"]+)(\d)" stroke="([^"]+)" ?([^>]*)\/>$/) ?? []
+			const next = pen ?? ''
+			const change = next === colour ? '' : `${colour && '</g>'}${next && `<g fill="${next}">`}`
+			colour = next
+			if (!letter) return change + line
+			// A letter is made of several strokes in the same place. One reference draws them all.
+			return change + (piece === '0' ? `<use href="#l${letter}" ${place!.startsWith('transform') ? place : short(place!)}/>` : '')
+		})
+		.join('') + (colour && '</g>')
+}
+
 /** Short, stable and unique, so two drawings can be on the page at once. */
 function identify(name: string) {
 	let hash = 7
@@ -233,17 +270,28 @@ if (import.meta.main) {
 	const ready = join(drawings, 'ready')
 	rmSync(ready, { recursive: true, force: true })
 	mkdirSync(ready)
+	const letters = new Map<string, Set<string>>()
+	const inPage: InPage = { alphabet: '', cards: {}, greetings: {} }
 	const prepare = async (name: string): Promise<Facts> => {
 		const source = read(`source/${name}.svg`)
 		const shapes = Object.fromEntries([...new Set(source)].map(char => [char, sameShape(char)]))
 		const { svg, ...facts } = await page.evaluate(finish, { source, id: identify(name), alphabet, shapes, size: FONT_SIZE, longest: LONGEST })
 			.catch(error => { throw new Error(`${name}: ${error.message}`) })
 		writeFileSync(join(ready, `${name}.svg`), svg)
+		inPage.cards[name] = lighten(svg, letters)
 		return facts
 	}
 	const index: Drawing[] = []
 	for (const entry of list) index.push({ ...entry, ...await prepare(entry.name) })
 	const about = await prepare('about')
 	writeFileSync(join(ready, 'index.json'), `{"about":${JSON.stringify(about)},"drawings":[\n${index.map(drawing => JSON.stringify(drawing)).join(',\n')}\n]}\n`)
+	inPage.alphabet = [...letters].map(([letter, shapes]) => `<g id="l${letter}">${[...shapes].map(shape => `<path d="${shape}"/>`).join('')}</g>`).join('')
+	const greeted = new Set<string>()
+	for (const { name, tags } of index) {
+		if (greeted.size && tags.every(tag => greeted.has(tag))) continue
+		for (const tag of ['', ...tags]) greeted.add(tag)
+		inPage.greetings[name] = read(`ready/${name}.svg`).trim()
+	}
+	writeFileSync(join(ready, 'page.json'), JSON.stringify(inPage, null, '\t') + '\n')
 	console.log(`${index.length} drawings`)
 }

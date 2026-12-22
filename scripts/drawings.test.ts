@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
-import { fontFace, openPage, type Index } from './drawings.ts'
+import { fontFace, openPage, type Index, type InPage } from './drawings.ts'
 import { drawings, readList } from './list.ts'
 
 const read = (path: string) => readFileSync(join(drawings, path), 'utf8')
@@ -63,5 +63,19 @@ test('every finished drawing matches its original', async () => {
 		}
 	}))
 	// The smallest pen stroke covers about 20 square units.
+	expect(results.filter(({ off }) => off > 12)).toEqual([])
+}, 60_000)
+
+test('the light version for the first cards looks the same', async () => {
+	const { alphabet, cards } = JSON.parse(read('ready/page.json')) as InPage
+	const queue = [...index]
+	const results: { name: string, off: number }[] = []
+	await Promise.all(pages.map(async page => {
+		for (let drawing = queue.pop(); drawing; drawing = queue.pop()) {
+			const { name, width, height } = drawing
+			const light = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs>${alphabet}</defs>${cards[name]}</svg>`
+			results.push({ name, off: await page.evaluate(compare, { original: read(`ready/${name}.svg`), finished: light, width, height }) })
+		}
+	}))
 	expect(results.filter(({ off }) => off > 12)).toEqual([])
 }, 60_000)

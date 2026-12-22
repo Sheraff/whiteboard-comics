@@ -1,4 +1,4 @@
-import { For, Show, useContext } from 'solid-js'
+import { createEffect, For, Show, useContext } from 'solid-js'
 import { drawings, tags } from './drawings.ts'
 import Logo from './Logo.tsx'
 import { wallHref } from './routes.ts'
@@ -6,6 +6,9 @@ import { SiteContext } from './site.ts'
 
 export default function Bar() {
 	const site = useContext(SiteContext)
+	let menu!: HTMLElement
+	// Together with the cards, not before them: see "Cards slide" in styles.css.
+	createEffect(() => site.tag(), () => menu.hidePopover(), { defer: true })
 	return (
 		<header class="bar">
 			<a href="/" aria-label="Whiteboard Comics, all graphs"><Logo /></a>
@@ -17,7 +20,7 @@ export default function Bar() {
 					<a class="clear" href="/" aria-label="Clear the filter">✕</a>
 				</Show>
 			</div>
-			<nav id="tags" popover="auto" aria-label="Filter by tag" onClick={event => event.target.closest('a') && event.currentTarget.hidePopover()}>
+			<nav ref={menu} id="tags" popover="auto" aria-label="Filter by tag" onClick={event => event.target.closest('a[aria-current]') && menu.hidePopover()}>
 				<div>
 					<Tag count={drawings.length} />
 					<For each={tags}>{({ tag, count }) => <Tag tag={tag} count={count} />}</For>

@@ -13,8 +13,8 @@ test('an unknown address is a 404 that leads back to the wall', async ({ page })
 
 test('every drawing on the wall can be loaded, and is cached for good', async ({ request }) => {
 	const html = await (await request.get('/', { headers: { accept: 'text/html' } })).text()
-	const files = [...html.matchAll(/src="([^"]*\.svg)"/g)].map(match => match[1]!)
-	expect(files).toHaveLength(192)
+	const files = [...html.matchAll(/(?:src|href)="([^"]*\.svg)"/g)].map(match => match[1]!)
+	expect(new Set(files).size).toBe(192)
 	const responses = await Promise.all(files.map(file => request.get(file)))
 	for (const response of responses) {
 		expect(response.status()).toBe(200)
@@ -58,4 +58,18 @@ test('the feed is valid XML', async ({ page }) => {
 		return await read('/rss') ?? await read('/sitemap.xml')
 	}))
 	expect(problem).toBeUndefined()
+})
+
+test.describe('with every file but the style blocked', () => {
+	test.use({ javaScriptEnabled: false, viewport: { width: 2560, height: 1440 } })
+
+	for (const address of ['/', '/?tag=depression']) test(`no card on screen is empty: ${address}`, async ({ page }) => {
+		await page.route(/\.(js|svg|png|ico)$/, route => route.abort())
+		await page.goto(address)
+		const cards = await page.locator('.card:visible').evaluateAll(cards => cards
+			.filter(card => card.getBoundingClientRect().top < innerHeight)
+			.map(card => (card.querySelector<SVGSVGElement>('svg')?.getBBox().width ?? 0) > 50))
+		expect(cards.length).toBeGreaterThan(20)
+		expect(cards.filter(drawn => !drawn).length).toBe(0)
+	})
 })

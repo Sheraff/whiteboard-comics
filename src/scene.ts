@@ -1,6 +1,6 @@
 import { createSignal, onFlush } from 'solid-js'
 import { fileOf, shareOf, type Item } from './drawings.ts'
-import { fetchInk, type Ink } from './ink.ts'
+import { fetchInk, Ink } from './ink.ts'
 import { drawingHref } from './routes.ts'
 import { skipSlide } from './slide.ts'
 
@@ -229,18 +229,16 @@ export function createScene(open: Item | undefined) {
 			return () => controller.abort()
 		},
 
-		/** Plays a drawing in its card, on top of its hidden image, then leaves. */
+		/** Draws a drawing in its card, where the server put its strokes. */
 		async greet(card: HTMLElement, item: Item, signal: AbortSignal) {
 			if (calm()) return
-			const ink = await fetchInk(fileOf(item.name), signal).catch(() => undefined) // its image is still there
-			if (!ink || signal.aborted || current === item) return
+			const ink = new Ink(card.querySelector('svg')!)
 			const stopped = new AbortController()
-			greeting = { item, ink, stop() { stopped.abort(); ink.svg.remove(); greeting = undefined } }
-			ink.svg.ariaHidden = 'true'
+			greeting = { item, ink, stop() { stopped.abort(); ink.finish(); greeting = undefined } }
 			ink.clear()
-			card.append(ink.svg)
+			ink.svg.style.animation = 'none' // no need to appear on its own any more
 			await ink.draw(AbortSignal.any([signal, stopped.signal]))
-			if (!stopped.signal.aborted) greeting.stop()
+			greeting?.stop()
 		},
 	}
 }
