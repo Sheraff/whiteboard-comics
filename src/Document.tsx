@@ -9,10 +9,9 @@ export default function Document(props: { children: JSX.Element }) {
 			<head>
 				<meta charset="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<meta name="description" content="Animated graphs about life, depression, relationships, existential crises and being human" />
-				<title>Whiteboard Comics</title>
 				<link rel="icon" href="/favicon.ico" />
 				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+				<link rel="alternate" type="application/rss+xml" title="Whiteboard Comics" href="/rss" />
 				<link rel="preload" href={font} as="font" type="font/woff2" crossorigin="anonymous" />
 				<HydrationScript />
 			</head>

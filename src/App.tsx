@@ -1,12 +1,28 @@
-import { httpStatus } from '@solidjs/web'
-import { Show } from 'solid-js'
+import { httpStatus, useHead } from '@solidjs/web'
+import { createMemo, Show } from 'solid-js'
 import Bar from './Bar.tsx'
 import Board from './Board.tsx'
+import { metaOf, NAME } from './meta.ts'
 import { createSite, SiteContext } from './site.ts'
 import Wall from './Wall.tsx'
 
 export default function App() {
 	const site = createSite()
+	const meta = createMemo(() => metaOf(site.route()))
+	useHead(() => [
+		{ tag: 'title', props: { children: meta().title } },
+		{ tag: 'meta', props: { name: 'description', content: meta().description } },
+		{ tag: 'link', props: { rel: 'canonical', href: meta().url } },
+		{ tag: 'meta', props: { property: 'og:site_name', content: NAME } },
+		{ tag: 'meta', props: { property: 'og:type', content: 'website' } },
+		{ tag: 'meta', props: { property: 'og:title', content: meta().title } },
+		{ tag: 'meta', props: { property: 'og:description', content: meta().description } },
+		{ tag: 'meta', props: { property: 'og:url', content: meta().url } },
+		{ tag: 'meta', props: { property: 'og:image', content: meta().image } },
+		{ tag: 'meta', props: { property: 'og:image:width', content: '1200' } },
+		{ tag: 'meta', props: { property: 'og:image:height', content: '630' } },
+		{ tag: 'meta', props: { name: 'twitter:card', content: 'summary_large_image' } },
+	])
 	return (
 		<SiteContext value={site}>
 			<Show when={site.route().page !== 'missing'} fallback={<Missing />}>

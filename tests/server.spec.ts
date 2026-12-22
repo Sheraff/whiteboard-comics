@@ -21,3 +21,41 @@ test('every drawing on the wall can be loaded, and is cached for good', async ({
 		expect(response.headers()['cache-control']).toContain('immutable')
 	}
 })
+
+test('a shared link shows its drawing, and the title follows the address', async ({ page, request, baseURL }) => {
+	await page.goto('/pizzas_eaten=f(exercise,sitting)')
+	await expect(page).toHaveTitle('Pizzas eaten = f(exercise, sitting) · Whiteboard Comics')
+	const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+	const response = await request.get(image!.replace('https://comics.sheraff.dev', baseURL!))
+	expect(response.headers()['content-type']).toBe('image/png')
+
+	await page.keyboard.press('Escape')
+	await expect(page).toHaveTitle('Whiteboard Comics')
+	await expect(page.locator('title')).toHaveCount(1)
+	await expect(page.locator('meta[property="og:title"]')).toHaveCount(1)
+	await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Whiteboard Comics')
+})
+
+test('every page in the sitemap answers, with a share image', async ({ request, baseURL }) => {
+	const local = (address: string) => address.replaceAll('&#39;', "'").replace('https://comics.sheraff.dev', baseURL!)
+	const map = await (await request.get('/sitemap.xml')).text()
+	const pages = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => local(match[1]!))
+	expect(pages).toHaveLength(193)
+	const failures: string[] = []
+	await Promise.all(Array.from({ length: 8 }, async () => {
+		for (let address = pages.pop(); address; address = pages.pop()) {
+			const response = await request.get(address, { headers: { accept: 'text/html' } })
+			const image = (await response.text()).match(/og:image" content="([^"]*)"/)?.[1]
+			if (response.status() !== 200 || !image || (await request.get(local(image))).status() !== 200) failures.push(address)
+		}
+	}))
+	expect(failures).toEqual([])
+})
+
+test('the feed is valid XML', async ({ page }) => {
+	const problem = await page.goto('/').then(() => page.evaluate(async () => {
+		const read = async (path: string) => new DOMParser().parseFromString(await (await fetch(path)).text(), 'text/xml').querySelector('parsererror')?.textContent
+		return await read('/rss') ?? await read('/sitemap.xml')
+	}))
+	expect(problem).toBeUndefined()
+})

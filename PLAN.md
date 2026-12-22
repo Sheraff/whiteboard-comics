@@ -45,6 +45,9 @@ The results are committed, so the Docker build does not need Chrome. `minifolio`
 | `/rss`, `/sitemap.xml` | Feed and sitemap |
 | `/internal/health` | Health check for Hive |
 
+
+`/rss` and `/sitemap.xml` are answered by the server. Share images are made during the build, from the finished drawings.
+
 Unknown names return a 404 with a link to the wall.
 
 ## Files
@@ -87,8 +90,8 @@ Each step ends with something that can be checked.
    *Checked by* `pnpm test:browser`, which builds the site and drives it in Chrome, including without JavaScript and with reduced motion.
 4. **Board (done).** Opening, closing, previous/next, swipe, keyboard, back button and direct links.
    *Checked by* browser tests for each of these, including closing while opening, drawing and wiping, and by looking for jumps frame by frame.
-5. **Being found.** Page titles, share images, feed and sitemap.
-   *Done when* a shared link shows the drawing and every address in the sitemap answers 200.
+5. **Being found (done).** Page titles, share images, feed and sitemap.
+   *Checked by* opening every address in the sitemap and its share image.
 6. **Going live.** Dockerfile, the shared Hive deployment workflow and the Hive app.
    *Done when* a push to `main` reaches `comics.sheraff.dev` and `hive diagnose` passes.
 
@@ -117,3 +120,8 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 - [x] **Revoke the CloudConvert key.** It is in the public history of `master`.
 - [ ] **Make `main` the default branch on GitHub.** Keep `master`: it holds the only complete set of Illustrator files in this repo.
 - [ ] **Write the About text.** The prototype's is a placeholder.
+
+## After going live
+
+- [ ] **Loading.** Empty cards appear first and the graphs follow (156 ms, then 401 ms, at 10 Mbps). Putting the alphabet and the first 16 or so cards inside the page would cost about 40 KB and save about 200 KB of separate files, so cards and graphs would appear together. The strokes of the drawing that greets visitors could come along too.
+- [ ] **Contact.** The About board links to GitHub issues, since `contact@whiteboard-comics.com` stopped working with its domain.

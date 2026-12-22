@@ -155,7 +155,7 @@ test('credits, with and without a link', async ({ page }) => {
 	await expect(page.locator('.credit')).toHaveText(/^By Jason “Danger” Block$/)
 	await expect(page.locator('.credit a')).toHaveCount(0)
 	await page.goto('/about')
-	await expect(page.locator('.credit')).toHaveText('contact@whiteboard-comics.com')
+	await expect(page.locator('.credit')).toHaveText('suggest a graph or follow along')
 })
 
 test('the wall does not scroll behind the board', async ({ page }) => {

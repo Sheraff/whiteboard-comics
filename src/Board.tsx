@@ -73,7 +73,13 @@ export default function Board() {
 						</>
 					)}
 				</Show>
-				<Show when={item()?.name === 'about'}>contact@whiteboard-comics.com</Show>
+				<Show when={item()?.name === 'about'}>
+					<span>
+						<a href="https://github.com/Sheraff/whiteboard-comics/issues" target="_blank" rel="noopener">suggest a graph</a>
+						{' or '}
+						<a href="/rss">follow along</a>
+					</span>
+				</Show>
 			</p>
 		</section>
 	)
