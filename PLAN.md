@@ -1,0 +1,112 @@
+# Whiteboard Comics: build plan
+
+The layout is settled in `prototype/`. This plan turns it into the real site: Solid 2, TypeScript and Node, running in Hive on bee.
+
+Checked on 22 December 2026.
+
+## Decisions
+
+| Topic | Choice | Why |
+|---|---|---|
+| App | `solid-js` 2.0, `@solidjs/web` 2.0, `@solidjs/vite-plugin` 3.0, Vite 8, TypeScript 7 | All stable releases. `@solidjs/start` 2.2 still requires Solid 1.9, so SolidStart is out. The Vite plugin's own start mode replaces it. |
+| Server | The plugin's `start: { nodeServer: true }` with `ssr: true` | It generates a dependency-free Node server with hashed, precompressed files. Middleware adds the health check, feed and sitemap. |
+| Routing | The browser's Navigation API, no router package | There is one scene with three kinds of URL. |
+| Data | Files in the repo, no database | Nothing changes between deployments. |
+| Browsers | Current versions only, no fallbacks, tested in Chrome | As agreed. |
+
+## The main idea: one finished SVG per drawing
+
+The prototype sends all 191 drawings at once, then rewrites their text into pen strokes in the browser. The real site does that work once, on the development machine.
+
+`pnpm drawings` opens each Illustrator export in headless Chrome and writes one SVG holding:
+
+- the drawing, with every letter already made of positioned, masked pen strokes
+- the length of every stroke and the start and end time of its animation
+- the eraser stroke
+- the original text, transparent, so it can be selected and read by screen readers
+
+The same file serves both places:
+
+- **On the wall** it is a lazy-loaded `<img>`.
+- **On the board** the same cached file is placed in the page and animated.
+
+The card and the board can no longer disagree about a letter, the browser measures nothing, and the wall stays light. The estimated size is 11 KB per drawing (median, Brotli), 22 KB for the largest, and 2.2 MB for someone who scrolls past every drawing.
+
+The results are committed, so the Docker build does not need Chrome. `minifolio` treats its images and PDF the same way.
+
+## URLs
+
+| URL | Shows |
+|---|---|
+| `/` | The wall |
+| `/?tag=money` | The wall, filtered |
+| `/pizzas_eaten=f(exercise,sitting)` | A board. Same address as the original site. |
+| `/about` | The about board |
+| `/rss`, `/sitemap.xml` | Feed and sitemap |
+| `/internal/health` | Health check for Hive |
+
+Unknown names return a 404 with a link to the wall.
+
+## Files
+
+```
+drawings/
+  source/        Illustrator exports (today's graphs/)
+  alphabet/      pen-drawn characters
+  list.tsv       dates, tags, credits (today's data/graph_list.tsv)
+  ready/         generated: finished SVGs, share images, index
+scripts/
+  drawings.ts    source -> ready
+src/
+  App.tsx        wall and board, always mounted together
+  Wall.tsx  Bar.tsx  Filter.tsx  Board.tsx
+  navigation.ts  URL <-> state
+  scene.ts       zoom, wipe, draw, interruptions
+  drawing.ts     plays one SVG's timeline
+  middleware.ts  health, feed, sitemap
+```
+
+Solid owns the page and its state. `scene.ts` and `drawing.ts` are plain TypeScript carried over from the prototype: they run every frame and have to be interruptible, so they stay outside the component tree.
+
+## Steps
+
+Each step ends with something that can be checked.
+
+1. **Clean start.** Create `main` from `v2` for its history, remove all of the old app's code and move the drawings, alphabet and list into place. Set up Solid, Vite, TypeScript and Vitest.
+   *Done when* an empty server-rendered page builds, type-checks and runs.
+2. **Drawings.** Write `pnpm drawings`. Redraw `&`, `{`, `}`, `'` and `"`, whose shapes differ from the font.
+   *Done when* all 191 finished drawings match the raw font text within a set pixel tolerance, checked by a test.
+3. **Wall.** Grid, permanent bar, filter, and the latest drawing drawing itself.
+   *Done when* `/` and `/?tag=money` arrive complete from the server and the filter animates.
+4. **Board.** Opening, closing, previous/next, swipe, keyboard, back button and direct links.
+   *Done when* the prototype's test scenarios pass in Chrome, including closing mid-drawing and mid-wipe.
+5. **Being found.** Page titles, share images, feed and sitemap.
+   *Done when* a shared link shows the drawing and every address in the sitemap answers 200.
+6. **Going live.** Dockerfile, the shared Hive deployment workflow and the Hive app.
+   *Done when* a push to `main` reaches `comics.sheraff.dev` and `hive diagnose` passes.
+
+## Hosting
+
+This follows `tiny-clock` and `minifolio`:
+
+- A push to `main` runs Hive's shared `deploy.yml`, which builds the image, tests it under Hive's constraints and publishes `ghcr.io/sheraff/whiteboard-comics:main`.
+- Hive picks it up automatically.
+- The container runs as UID 1000 with a read-only filesystem, no volume and no secrets.
+- The app is added on bee with `hive new`, previewed with `--dry-run` before anything is applied. Its zone is `shared`, next to the other two small public apps.
+
+Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnpm drawings`, push.
+
+## Left out on purpose
+
+- Dark mode, sidebar, speed control, replay button, AMP pages
+- Error reports, visit logs and uploads from visitors' browsers
+- GIF and MP4 versions. Share images are still PNGs.
+- Scheduled releases. Pushing a drawing publishes it.
+- The service worker and v2's idle-time loading. Small, cached files make them unnecessary.
+
+## Before going live
+
+- [ ] **Point `comics.sheraff.dev` at bee.**
+- [ ] **Revoke the CloudConvert key.** It is in the public history of `master`.
+- [ ] **Make `main` the default branch on GitHub.** Keep `master`: it holds the only complete set of Illustrator files in this repo.
+- [ ] **Write the About text.** The prototype's is a placeholder.
