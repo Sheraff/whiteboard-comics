@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './setup.ts'
 
-const HAPPY = '/expected_happiness%3Df(happiness)'
+const HAPPY = '/expected_happiness=f(happiness)'
 const board = (page: Page) => page.getByRole('dialog')
 const card = (page: Page, path: string) => page.locator(`.card[href="${path}"]`)
 const drawings = (page: Page) => page.locator('.stage svg')
@@ -121,11 +121,11 @@ test('pressing next quickly goes straight to the last drawing', async ({ page })
 })
 
 test('the arrows stop at both ends', async ({ page }) => {
-	await page.goto('/kindness%3Df(IQ)')
+	await page.goto('/kindness=f(IQ)')
 	await expect(page.getByRole('link', { name: 'Newer graph' })).toBeVisible()
 	await expect(page.getByRole('link', { name: 'Older graph' })).toHaveCount(0)
 	await page.keyboard.press('ArrowRight')
-	expect(await path(page)).toBe('/kindness%3Df(IQ)')
+	expect(await path(page)).toBe('/kindness=f(IQ)')
 })
 
 test('a shared link opens on the board, and closing it reveals the wall around its card', async ({ page }) => {
@@ -135,7 +135,7 @@ test('a shared link opens on the board, and closing it reveals the wall around i
 	await expect(drawings(page)).toHaveCount(1)
 	await page.getByRole('link', { name: 'Close', exact: true }).click()
 	await expectWall(page)
-	await expect(card(page, '/pizzas_eaten%3Df(exercise%2Csitting)')).toBeInViewport({ ratio: 1 })
+	await expect(card(page, '/pizzas_eaten=f(exercise,sitting)')).toBeInViewport({ ratio: 1 })
 })
 
 test('the latest drawing carries on when it is opened while drawing itself', async ({ page }) => {

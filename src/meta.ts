@@ -7,7 +7,7 @@ const DESCRIPTION = 'Animated graphs about life, depression, relationships, exis
 
 export type Meta = { title: string, description: string, url: string, image: string }
 
-export const shareImage = (name: string) => `${ORIGIN}/share/${encodeURIComponent(name)}.png`
+export const shareImage = (name: string) => `${ORIGIN}/share${drawingHref(name)}.png`
 export const addressOf = (item: Item) => ORIGIN + drawingHref(item.name)
 
 /** "A graph about morality and work life. Inspired by Indexed." */

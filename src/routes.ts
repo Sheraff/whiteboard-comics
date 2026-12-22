@@ -14,7 +14,8 @@ export function parse({ pathname, searchParams }: URL): Route {
 }
 
 export const wallHref = (tag?: string) => tag ? `/?${new URLSearchParams({ tag })}` : '/'
-export const drawingHref = (name: string) => `/${encodeURIComponent(name)}`
+/** encodeURI, not encodeURIComponent: an address bar shows "=" and "," only if they were never encoded. */
+export const drawingHref = (name: string) => encodeURI(`/${name}`)
 
 function decode(path: string) {
 	try { return decodeURIComponent(path) }
