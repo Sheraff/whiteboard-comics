@@ -92,8 +92,8 @@ Each step ends with something that can be checked.
    *Checked by* browser tests for each of these, including closing while opening, drawing and wiping, and by looking for jumps frame by frame.
 5. **Being found (done).** Page titles, share images, feed and sitemap.
    *Checked by* opening every address in the sitemap and its share image.
-6. **Going live.** Dockerfile, the shared Hive deployment workflow and the Hive app.
-   *Done when* a push to `main` reaches `comics.sheraff.dev` and `hive diagnose` passes.
+6. **Going live (done).** Dockerfile, the shared Hive deployment workflow and the Hive app.
+   Live at https://comics.sheraff.dev since 22 December 2026.
 
 ## Hosting
 
@@ -114,11 +114,11 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 - Scheduled releases. Pushing a drawing publishes it.
 - The service worker and v2's idle-time loading. Small, cached files make them unnecessary.
 
-## Before going live
+## Loose ends
 
 - [x] **Address:** `comics.sheraff.dev`, which already resolves to bee.
 - [x] **Revoke the CloudConvert key.** It is in the public history of `master`.
-- [ ] **Make `main` the default branch on GitHub.** Keep `master`: it holds the only complete set of Illustrator files in this repo.
+- [x] **`main` is the default branch on GitHub.** Keep `master`: it holds the only complete set of Illustrator files in this repo.
 - [ ] **Write the About text.** The prototype's is a placeholder.
 
 ## After going live
