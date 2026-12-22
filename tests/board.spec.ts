@@ -150,6 +150,27 @@ test('the latest drawing carries on when it is opened while drawing itself', asy
 	await expect(page.locator('.card [style*="hidden"]')).toHaveCount(0)
 })
 
+for (const wall of ['/', '/?tag=money']) test(`the drawing that greets visitors looks the same on the board: ${wall}`, async ({ page }) => {
+	await page.goto(wall)
+	const first = page.locator('.card:visible').first()
+	const href = await first.getAttribute('href')
+	await first.click()
+	const finished = () => expect.poll(() => page.locator('.stage svg').evaluate(svg => svg.querySelectorAll('[data-t][style]:not([style=""])').length), { timeout: 12_000 }).toBe(0)
+	await expect(board(page)).toHaveClass(/ready/)
+	await finished()
+	const doubles = await page.evaluate(() => {
+		const ids = [...document.querySelectorAll('[id]')].map(({ id }) => id)
+		return ids.filter((id, i) => ids.indexOf(id) !== i)
+	})
+	expect(doubles).toEqual([])
+	const opened = await page.locator('.stage').screenshot()
+
+	await page.goto(href!)
+	await expect(drawings(page)).toHaveCount(1)
+	await finished()
+	expect(opened.equals(await page.locator('.stage').screenshot())).toBe(true)
+})
+
 test('credits, with and without a link', async ({ page }) => {
 	await page.goto('/perceived_complexity_of_society=f(age)')
 	await expect(page.getByRole('link', { name: 'SMBC comics' })).toHaveAttribute('href', /smbc-comics\.com/)

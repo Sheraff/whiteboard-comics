@@ -290,7 +290,7 @@ if (import.meta.main) {
 	for (const { name, tags } of index) {
 		if (greeted.size && tags.every(tag => greeted.has(tag))) continue
 		for (const tag of ['', ...tags]) greeted.add(tag)
-		inPage.greetings[name] = read(`ready/${name}.svg`).trim()
+		inPage.greetings[name] = read(`ready/${name}.svg`).trim().replaceAll(`${identify(name)}-`, `in-${identify(name)}-`) // the same drawing can be on the board too
 	}
 	writeFileSync(join(ready, 'page.json'), JSON.stringify(inPage, null, '\t') + '\n')
 	console.log(`${index.length} drawings`)
