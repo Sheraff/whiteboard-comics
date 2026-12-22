@@ -1,4 +1,11 @@
 import { expect, test as base, type Page } from '@playwright/test'
+import { readList } from '../scripts/list.ts'
+
+const list = readList()
+/** How many drawings there are, in all or with a tag. */
+export const count = (tag?: string) => tag ? list.filter(({ tags }) => tags.includes(tag)).length : list.length
+/** Every drawing, and the one about the site. */
+export const CARDS = count() + 1
 
 /** Any error or warning in the console fails the test. */
 export const test = base.extend<{ page: Page }>({

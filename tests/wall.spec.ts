@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './setup.ts'
+import { CARDS, count, expect, test, type Page } from './setup.ts'
 
 const cards = (page: Page) => page.locator('.card:visible')
 const openFilter = (page: Page) => page.getByRole('button', { name: 'all graphs' }).click()
@@ -8,10 +8,10 @@ test.describe('without JavaScript', () => {
 
 	test('the wall and its filters come from the server', async ({ page }) => {
 		await page.goto('/')
-		await expect(cards(page)).toHaveCount(192)
+		await expect(cards(page)).toHaveCount(CARDS)
 		await expect(page.locator('.greeting svg')).toBeVisible({ timeout: 6000 })
 		await page.goto('/?tag=money')
-		await expect(cards(page)).toHaveCount(19)
+		await expect(cards(page)).toHaveCount(count('money'))
 	})
 })
 
@@ -42,7 +42,7 @@ test('cards glide all the way to their new place', async ({ page }) => {
 		}
 	}))
 	await openFilter(page)
-	await page.getByRole('link', { name: 'morality 79' }).click()
+	await page.getByRole('link', { name: `morality ${count('morality')}` }).click()
 	const { planned, played } = await result
 	expect(planned).toBeGreaterThanOrEqual(450)
 	expect(played).toBeGreaterThan(planned - 30)
@@ -53,15 +53,15 @@ test('filtering happens in place, and the back button undoes it', async ({ page 
 	await page.evaluate(() => { document.body.dataset.same = 'page' })
 	await page.evaluate(() => scrollTo(0, 1500))
 	await openFilter(page)
-	await page.getByRole('link', { name: 'money 19' }).evaluate((link: HTMLElement) => link.click()) // Playwright's own click scrolls the page
+	await page.getByRole('link', { name: `money ${count('money')}` }).evaluate((link: HTMLElement) => link.click()) // Playwright's own click scrolls the page
 	await expect(page).toHaveURL('/?tag=money')
-	await expect(cards(page)).toHaveCount(19)
+	await expect(cards(page)).toHaveCount(count('money'))
 	await expect(page.getByRole('link', { name: 'About this site' })).toBeHidden()
 	await expect(page.locator('#tags')).toBeHidden()
 	expect(await page.evaluate(() => scrollY)).toBe(0)
 
 	await page.goBack()
-	await expect(cards(page)).toHaveCount(192)
+	await expect(cards(page)).toHaveCount(CARDS)
 	await expect.poll(() => page.evaluate(() => scrollY)).toBe(1500)
 	await expect(page.locator('body')).toHaveAttribute('data-same', 'page')
 	await expect(page.locator('[data-moving]')).toHaveCount(0)
@@ -73,9 +73,9 @@ test('quick clicks end on the last filter', async ({ page }) => {
 		for (const tag of ['money', 'politics', 'ecology']) document.querySelector<HTMLElement>(`#tags a[href$="=${tag}"]`)!.click()
 	})
 	await expect(page).toHaveURL('/?tag=ecology')
-	await expect(cards(page)).toHaveCount(7)
+	await expect(cards(page)).toHaveCount(count('ecology'))
 	await page.getByRole('link', { name: 'Clear the filter' }).click()
-	await expect(cards(page)).toHaveCount(192)
+	await expect(cards(page)).toHaveCount(CARDS)
 })
 
 test('the bar stays put while scrolling', async ({ page }) => {
@@ -91,7 +91,7 @@ test('nothing is wider than a phone', async ({ page }) => {
 	await page.goto('/')
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
 	await openFilter(page)
-	await expect(page.getByRole('link', { name: 'procrastination 26' })).toBeInViewport()
+	await expect(page.getByRole('link', { name: `procrastination ${count('procrastination')}` })).toBeInViewport()
 })
 
 test('with reduced motion, the latest drawing is simply there', async ({ page }) => {

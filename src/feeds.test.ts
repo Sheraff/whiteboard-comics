@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest'
 import { rss, sitemap } from './feeds.ts'
 import { describe, metaOf, ORIGIN } from './meta.ts'
-import { findDrawing } from './drawings.ts'
+import { drawings, findDrawing } from './drawings.ts'
 import { parse } from './routes.ts'
 
 test('every address in the sitemap is a page of the site', () => {
 	const addresses = [...sitemap().matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]!.replaceAll('&#39;', "'"))
-	expect(addresses).toHaveLength(193)
+	expect(addresses).toHaveLength(drawings.length + 2)
 	expect(addresses.filter(address => parse(new URL(address)).page === 'missing')).toEqual([])
 })
 

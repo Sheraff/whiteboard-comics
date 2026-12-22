@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { CARDS } from './setup.ts'
 
 test('health check', async ({ request }) => {
 	expect(await (await request.get('/internal/health')).text()).toBe('ok')
@@ -14,7 +15,7 @@ test('an unknown address is a 404 that leads back to the wall', async ({ page })
 test('every drawing on the wall can be loaded, and is cached for good', async ({ request }) => {
 	const html = await (await request.get('/', { headers: { accept: 'text/html' } })).text()
 	const files = [...html.matchAll(/(?:src|href)="([^"]*\.svg)"/g)].map(match => match[1]!)
-	expect(new Set(files).size).toBe(192)
+	expect(new Set(files).size).toBe(CARDS)
 	const responses = await Promise.all(files.map(file => request.get(file)))
 	for (const response of responses) {
 		expect(response.status()).toBe(200)
@@ -40,7 +41,7 @@ test('every page in the sitemap answers, with a share image', async ({ request, 
 	const local = (address: string) => address.replaceAll('&#39;', "'").replace('https://comics.sheraff.dev', baseURL!)
 	const map = await (await request.get('/sitemap.xml')).text()
 	const pages = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => local(match[1]!))
-	expect(pages).toHaveLength(193)
+	expect(pages).toHaveLength(CARDS + 1)
 	const failures: string[] = []
 	await Promise.all(Array.from({ length: 8 }, async () => {
 		for (let address = pages.pop(); address; address = pages.pop()) {
