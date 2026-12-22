@@ -67,6 +67,16 @@ test('filtering happens in place, and the back button undoes it', async ({ page 
 	await expect(page.locator('[data-moving]')).toHaveCount(0)
 })
 
+test('the card about the site comes last', async ({ page }) => {
+	await page.goto('/')
+	await expect(cards(page).last()).toHaveAttribute('href', '/about')
+	const [about, others] = await cards(page).evaluateAll(cards => {
+		const bottoms = cards.map(card => card.getBoundingClientRect().bottom)
+		return [bottoms.at(-1)!, Math.max(...bottoms.slice(0, -1))]
+	})
+	expect(about).toBeGreaterThanOrEqual(others!)
+})
+
 test('quick clicks end on the last filter', async ({ page }) => {
 	await page.goto('/')
 	await page.evaluate(() => {

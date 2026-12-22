@@ -4,8 +4,6 @@ import { InPage, Letters } from './InPage.tsx'
 import { drawingHref } from './routes.ts'
 import { SiteContext } from './site.ts'
 
-const ABOUT_AFTER = drawings[3]
-
 export default function Wall() {
 	const site = useContext(SiteContext)
 	return (
@@ -13,15 +11,10 @@ export default function Wall() {
 			<Show when={site.inPage.size}><Letters /></Show>
 			<div class="grid">
 				<For each={drawings}>
-					{drawing => (
-						<>
-							<Card item={drawing} label={readable(drawing.name)} hidden={!site.listed().includes(drawing)} greets={drawing === site.greeting} />
-							<Show when={drawing === ABOUT_AFTER}>
-								<Card item={about} label="About this site" hidden={site.tag() !== undefined} />
-							</Show>
-						</>
-					)}
+					{drawing => <Card item={drawing} label={readable(drawing.name)} hidden={!site.listed().includes(drawing)} greets={drawing === site.greeting} />}
 				</For>
+				{/* Like a signature: for whoever went through them all. */}
+				<Card item={about} label="About this site" hidden={site.tag() !== undefined} />
 			</div>
 		</main>
 	)

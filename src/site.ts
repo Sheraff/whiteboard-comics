@@ -58,7 +58,7 @@ export function createSite() {
 	const arrival = parse(start)
 	return {
 		/** The cards that came inside the page, because they are likely on the first screen. */
-		inPage: new Set<Item>(arrival.page === 'wall' ? [...arrival.tag ? [] : [about], ...listedFor(arrival.tag).slice(0, FIRST_SCREEN)] : []),
+		inPage: new Set<Item>(arrival.page === 'wall' ? listedFor(arrival.tag).slice(0, FIRST_SCREEN) : []),
 		route,
 		open,
 		tag,
