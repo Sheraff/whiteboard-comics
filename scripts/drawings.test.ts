@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
-import { fontFace, openPage, type Drawing } from './drawings.ts'
+import { fontFace, openPage, type Index } from './drawings.ts'
 import { drawings, readList } from './list.ts'
 
 const read = (path: string) => readFileSync(join(drawings, path), 'utf8')
-const index = JSON.parse(read('ready/index.json')) as Drawing[]
+const { drawings: index } = JSON.parse(read('ready/index.json')) as Index
 
 test('the finished drawings are up to date with the list', () => {
 	expect(index).toMatchObject(readList())

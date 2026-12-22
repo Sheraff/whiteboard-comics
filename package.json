@@ -12,6 +12,7 @@
 		"start": "node dist/server/node.js",
 		"check": "tsc",
 		"test": "vitest run",
+		"test:browser": "playwright test",
 		"drawings": "node scripts/drawings.ts"
 	},
 	"packageManager": "pnpm@12.29.0",

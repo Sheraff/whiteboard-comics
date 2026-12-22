@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import { chromium, type Page } from '@playwright/test'
-import { drawings, readList } from './list.ts'
+import { drawings, readList, type Entry } from './list.ts'
 
 const FONT_SIZE = 30.74 // the size the alphabet was drawn at
 const LONGEST = 8000 // ms; busier drawings speed up to fit
@@ -14,7 +14,9 @@ type Glyph = { height: number, strokes: Stroke[], shift: [x: number, y: number] 
 type Alphabet = Record<string, Glyph>
 
 /** What the site knows about a drawing without opening its file. */
-export type Drawing = ReturnType<typeof readList>[number] & {
+export type Drawing = Entry & Facts
+export type Index = { drawings: Drawing[], about: Facts }
+type Facts = {
 	width: number
 	height: number
 	/** The first colour that isn't black, for the logo's arrow. */
@@ -231,15 +233,17 @@ if (import.meta.main) {
 	const ready = join(drawings, 'ready')
 	rmSync(ready, { recursive: true, force: true })
 	mkdirSync(ready)
-	const index: Drawing[] = []
-	for (const entry of list) {
-		const source = read(`source/${entry.name}.svg`)
+	const prepare = async (name: string): Promise<Facts> => {
+		const source = read(`source/${name}.svg`)
 		const shapes = Object.fromEntries([...new Set(source)].map(char => [char, sameShape(char)]))
-		const { svg, ...facts } = await page.evaluate(finish, { source, id: identify(entry.name), alphabet, shapes, size: FONT_SIZE, longest: LONGEST })
-			.catch(error => { throw new Error(`${entry.name}: ${error.message}`) })
-		writeFileSync(join(ready, `${entry.name}.svg`), svg)
-		index.push({ ...entry, ...facts })
+		const { svg, ...facts } = await page.evaluate(finish, { source, id: identify(name), alphabet, shapes, size: FONT_SIZE, longest: LONGEST })
+			.catch(error => { throw new Error(`${name}: ${error.message}`) })
+		writeFileSync(join(ready, `${name}.svg`), svg)
+		return facts
 	}
-	writeFileSync(join(ready, 'index.json'), `[\n${index.map(drawing => JSON.stringify(drawing)).join(',\n')}\n]\n`)
+	const index: Drawing[] = []
+	for (const entry of list) index.push({ ...entry, ...await prepare(entry.name) })
+	const about = await prepare('about')
+	writeFileSync(join(ready, 'index.json'), `{"about":${JSON.stringify(about)},"drawings":[\n${index.map(drawing => JSON.stringify(drawing)).join(',\n')}\n]}\n`)
 	console.log(`${index.length} drawings`)
 }

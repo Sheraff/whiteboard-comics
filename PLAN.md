@@ -59,16 +59,20 @@ scripts/
   drawings.ts    source -> ready
 src/
   App.tsx        wall and board, always mounted together
-  Wall.tsx  Bar.tsx  Filter.tsx  Board.tsx
-  navigation.ts  URL <-> state
+  Wall.tsx  Bar.tsx  Logo.tsx  Board.tsx
+  site.ts        the address bar as state: route, filter, listed drawings
+  routes.ts      URL <-> route
+  drawings.ts    the drawings, their tags and files
+  slide.ts       moves the cards when the filter changes
   scene.ts       zoom, wipe, draw, interruptions
-  drawing.ts     plays one SVG's timeline
+  ink.ts         plays one SVG's timeline
   middleware.ts  health, feed, sitemap
+tests/           browser tests
 ```
 
 Read `node_modules/solid-js/skills/solid-2.0/SKILL.md` before writing components: Solid 2 is neither React nor Solid 1.
 
-Solid owns the page and its state. `scene.ts` and `drawing.ts` are plain TypeScript carried over from the prototype: they run every frame and have to be interruptible, so they stay outside the component tree.
+Solid owns the page and its state. `scene.ts` and `ink.ts` are plain TypeScript carried over from the prototype: they run every frame and have to be interruptible, so they stay outside the component tree.
 
 ## Steps
 
@@ -79,8 +83,9 @@ Each step ends with something that can be checked.
 2. **Drawings (done).** `pnpm drawings` writes the finished files in about 3 seconds.
    *Checked by* a test that compares every finished drawing with its original and fails if a single pen stroke is missing or misplaced.
    The nine drawings with an ampersand are skipped: the alphabet has a real one, the font has a looped plus sign.
-3. **Wall.** Grid, permanent bar, filter, and the latest drawing drawing itself.
-   *Done when* `/` and `/?tag=money` arrive complete from the server and the filter animates.
+3. **Wall (done).** Grid, permanent bar, filter, and the latest drawing drawing itself.
+   *Checked by* `pnpm test:browser`, which builds the site and drives it in Chrome, including without JavaScript and with reduced motion.
+   Until step 4, clicking a card changes the address and reloads the wall.
 4. **Board.** Opening, closing, previous/next, swipe, keyboard, back button and direct links.
    *Done when* the prototype's test scenarios pass in Chrome, including closing mid-drawing and mid-wipe.
 5. **Being found.** Page titles, share images, feed and sitemap.

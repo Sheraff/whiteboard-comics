@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330">
+<path fill="none" stroke="#FFFFFF" stroke-width="120" stroke-linejoin="bevel" d="M-10 30 550 10C590 60 20 60 0 110S590 90 550 170 20 150 10 220 580 200 540 280 60 260 10 330L560 320"/>
+<g>
+	<text transform="translate(120 44)" fill="#AD123C" font-family="'PermanentMarker'" font-size="30.74">about this site</text>
+	<path fill="none" stroke="#AD123C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M118 66c70-6 180 5 292-3"/>
+</g>
+<g>
+	<text transform="translate(88 130)" font-family="'PermanentMarker'" font-size="30.74">insightful and funny,</text>
+	<text transform="translate(132 172)" font-family="'PermanentMarker'" font-size="30.74">while still being</text>
+	<text transform="translate(72 214)" font-family="'PermanentMarker'" font-size="30.74">an ironic side project</text>
+</g>
+<g>
+	<text transform="translate(98 306)" fill="#22B573" font-family="'PermanentMarker'" font-size="30.74">have an idea? tell me</text>
+</g>
+</svg>

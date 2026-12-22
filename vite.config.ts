@@ -3,6 +3,11 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
 	plugins: [solid({ ssr: true, start: { middleware: './src/middleware.ts', nodeServer: true } })],
-	build: { target: 'esnext' },
+	build: {
+		target: 'esnext',
+		assetsInlineLimit: 0,
+		// Drawings are named after equations, which make poor file names.
+		rolldownOptions: { output: { assetFileNames: 'assets/[hash][extname]' } },
+	},
 	test: { environment: 'node', include: ['{src,scripts}/**/*.test.ts'] },
 })

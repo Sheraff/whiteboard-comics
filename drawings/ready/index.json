@@ -1,4 +1,4 @@
-[
+{"about":{"width":560,"height":330,"pen":"#AD123C"},"drawings":[
 {"name":"(life)⋂(death)=exercising","release":"2019-06-24","tags":["exercising"],"featured":false,"width":405.7,"height":289.4,"pen":"#AB3D63"},
 {"name":"credibility=f(excuse_during_depression)","release":"2019-06-17","tags":["depression"],"featured":false,"width":735.4,"height":518.9,"pen":"#AB3D63"},
 {"name":"defund→blame→privatise","release":"2019-06-10","tags":["politics","money"],"featured":false,"width":512.7,"height":423.7,"pen":"#AB3D63"},
@@ -190,4 +190,4 @@
 {"name":"care_for_look=f(fat)","release":"2015-10-02","tags":["body image"],"featured":false,"width":821.2,"height":388,"pen":"#006837"},
 {"name":"productivity=f(time)","release":"2015-09-16","tags":["procrastination","work life"],"featured":false,"width":711.4,"height":371.3,"pen":"#C1272D"},
 {"name":"kindness=f(IQ)","release":"2015-09-03","tags":["morality"],"featured":false,"width":828,"height":317,"pen":"#9E005D"}
-]
+]}
