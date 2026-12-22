@@ -17,6 +17,9 @@ export function createSite() {
 	/** The drawing on the board, if any. */
 	const open = createMemo(() => itemOf(route()))
 
+	/** The colour of the last drawing that was open. */
+	const pen = createMemo<string | undefined>(previous => open()?.pen ?? previous)
+
 	/** The filter, which stays in place while one of its drawings is open. */
 	const tag = createMemo<string | undefined>(previous => {
 		const now = route()
@@ -61,6 +64,7 @@ export function createSite() {
 		inPage: new Set<Item>(arrival.page === 'wall' ? listedFor(arrival.tag).slice(0, FIRST_SCREEN) : []),
 		route,
 		open,
+		pen,
 		tag,
 		listed,
 		newer: () => listed()[position() - 1],

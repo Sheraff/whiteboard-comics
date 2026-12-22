@@ -25,6 +25,8 @@ export function createScene(open: Item | undefined) {
 	/** What is on the board: the previous drawing's ink while it is being wiped. */
 	let on: { item: Item, ink: Ink } | undefined
 	let zoom = 0 // 0: in its card, 1: full screen
+	/** Where the motion starts and ends. Measured once per motion, since nothing else moves meanwhile. */
+	let places: { from: DOMRect | undefined, full: ReturnType<typeof boardBox>, bar: number }
 	let coming: Promise<Ink> | undefined
 	let greeting: { item: Item, ink: Ink, stop(): void } | undefined
 	let controller = new AbortController()
@@ -64,6 +66,7 @@ export function createScene(open: Item | undefined) {
 		}
 		skipSlide()
 		doing = 'opening'
+		measure()
 		paint(zoom)
 		setPhase('moving')
 		const wipe = calm() || tween(WIPE, on!.ink.wiped, 1, signal, part => on!.ink.erase(part))
@@ -88,6 +91,7 @@ export function createScene(open: Item | undefined) {
 	async function sketch(signal: AbortSignal) {
 		doing = 'drawing'
 		setPhase('ready')
+		measure()
 		paint(1)
 		const { ink } = on!
 		if (calm()) return ink.finish()
@@ -106,6 +110,7 @@ export function createScene(open: Item | undefined) {
 		const signal = act()
 		doing = 'wiping'
 		setPhase('ready')
+		measure()
 		paint(1)
 		const { ink } = on!
 		// Hardly anything drawn yet: a quick swipe is enough.
@@ -129,6 +134,7 @@ export function createScene(open: Item | undefined) {
 		doing = 'closing'
 		setPhase('moving')
 		reveal(item)
+		measure()
 		const from = zoom
 		const settle = settling(item)
 		const length = calm() || !cardOf(item) ? FADE : ZOOM
@@ -142,7 +148,6 @@ export function createScene(open: Item | undefined) {
 	function leave() {
 		const card = current && cardOf(current)
 		doing = 'nothing'
-		on?.ink.svg.remove()
 		on = current = coming = undefined
 		zoom = 0
 		elements.stage.replaceChildren()
@@ -161,7 +166,10 @@ export function createScene(open: Item | undefined) {
 		let { at } = on!.ink
 		return (part: number) => {
 			if (calm()) {
-				if (next && on!.item !== item) put(item, next)
+				if (next && on!.item !== item) {
+					put(item, next)
+					measure()
+				}
 				return on!.ink.finish()
 			}
 			// Halfway through a wipe: finish it, then draw the drawing this card holds.
@@ -170,6 +178,7 @@ export function createScene(open: Item | undefined) {
 				put(item, next!)
 				next!.clear()
 				at = 0
+				measure()
 			}
 			const { ink } = on!
 			const progress = leaving ? (part - .4) / .6 : part
@@ -185,11 +194,19 @@ export function createScene(open: Item | undefined) {
 	}
 
 	function put(item: Item, ink: Ink) {
-		on?.ink.svg.remove()
 		on = { item, ink }
-		ink.svg.style.width = `${item.width}px`
-		ink.svg.style.height = `${item.height}px`
-		elements.stage.append(ink.svg)
+		elements.stage.replaceChildren(ink.svg, ink.wipe)
+	}
+
+	function measure() {
+		const { item, ink } = on!
+		const full = boardBox(item)
+		places = { from: current && cardOf(current)?.getBoundingClientRect(), full, bar: barHeight() }
+		// At its final size, so that its pixels are made once and only scaled while it moves.
+		for (const layer of [ink.svg, ink.wipe]) {
+			layer.style.width = `${item.width * full.scale}px`
+			layer.style.height = `${item.height * full.scale}px`
+		}
 	}
 
 	/** Places the sheet and the drawing between the card and the full screen. */
@@ -197,24 +214,22 @@ export function createScene(open: Item | undefined) {
 		zoom = now
 		const { board, sheet, stage } = elements
 		const { item, ink } = on!
-		const full = boardBox(item)
-		const card = current && cardOf(current)
-		if (calm() || !card) {
+		const { from, full, bar } = places
+		const place = (x: number, y: number, scale: number) => { ink.svg.style.transform = ink.wipe.style.transform = `translate(${x}px, ${y}px) scale(${scale})` }
+		if (calm() || !from) {
 			board.style.opacity = String(now)
 			sheet.style.transform = stage.style.clipPath = board.style.clipPath = ''
-			ink.svg.style.transform = `translate(${full.x}px, ${full.y}px) scale(${full.scale})`
-			return
+			return place(full.x, full.y, 1)
 		}
-		const from = card.getBoundingClientRect()
 		const part = now < .5 ? 4 * now ** 3 : 1 - (2 - 2 * now) ** 3 / 2
 		const mix = (a: number, b: number) => a + (b - a) * part
 		const small = from.width * shareOf(item) / item.width
 		const [x, y, width, height] = [mix(from.x, 0), mix(from.y, 0), mix(from.width, full.width), mix(from.height, full.height)]
 		sheet.style.transform = `translate(${x}px, ${y}px) scale(${width / full.width}, ${height / full.height})`
-		ink.svg.style.transform = `translate(${mix(from.x + (from.width - item.width * small) / 2, full.x)}px, ${mix(from.y + (from.height - item.height * small) / 2, full.y)}px) scale(${mix(small, full.scale)})`
+		place(mix(from.x + (from.width - item.width * small) / 2, full.x), mix(from.y + (from.height - item.height * small) / 2, full.y), mix(small, full.scale) / full.scale)
 		// Ink and eraser stay on the card, and the card comes out from under the bar.
 		stage.style.clipPath = now === 1 ? '' : `inset(${y}px ${full.width - x - width}px ${full.height - y - height}px ${x}px)`
-		board.style.clipPath = now === 1 ? '' : `inset(${mix(barHeight(), 0)}px 0 0)`
+		board.style.clipPath = now === 1 ? '' : `inset(${mix(bar, 0)}px 0 0)`
 	}
 
 	return {
@@ -225,7 +240,10 @@ export function createScene(open: Item | undefined) {
 			elements = parts
 			if (open) void start(open)
 			const controller = new AbortController()
-			addEventListener('resize', () => { if (on && zoom === 1) paint(1) }, { signal: controller.signal })
+			addEventListener('resize', () => { if (!on || zoom !== 1) return
+				measure()
+				paint(1)
+			}, { signal: controller.signal })
 			return () => controller.abort()
 		},
 
@@ -237,7 +255,10 @@ export function createScene(open: Item | undefined) {
 			greeting = { item, ink, stop() { stopped.abort(); ink.finish(); greeting = undefined } }
 			ink.clear()
 			ink.svg.style.animation = 'none' // no need to appear on its own any more
+			const watcher = new IntersectionObserver(([card]) => { ink.paused = !card!.isIntersecting })
+			watcher.observe(card)
 			await ink.draw(AbortSignal.any([signal, stopped.signal]))
+			watcher.disconnect()
 			greeting?.stop()
 		},
 	}
@@ -268,7 +289,8 @@ function boardBox(item: Item) {
 	const [top, bottom, side] = small ? [60, 76, 18] : [60, 60, 84]
 	const [roomX, roomY] = [width - side * 2, height - top - bottom]
 	const scale = Math.min(.00135 * height, roomX / item.width, roomY / item.height)
-	return { x: (width - item.width * scale) / 2, y: top + (roomY - item.height * scale) / 2, scale, width, height }
+	// On whole pixels, or a layer looks soft on ordinary screens.
+	return { x: Math.round((width - item.width * scale) / 2), y: Math.round(top + (roomY - item.height * scale) / 2), scale, width, height }
 }
 
 /** A drawing is missing, most likely because the site was updated since this page loaded. */

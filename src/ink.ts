@@ -3,6 +3,10 @@ type Stroke = { element: SVGElement, start: number, end: number, filled: boolean
 /** Plays the timeline that `pnpm drawings` wrote into a finished SVG. */
 export class Ink {
 	readonly svg: SVGSVGElement
+	/** The eraser is a separate picture on top, so that wiping never redraws the ink below. */
+	readonly wipe: SVGSVGElement
+	/** Stops the pen for as long as nobody can see it. */
+	paused = false
 	readonly total: number
 	#strokes: Stroke[]
 	#next = 0
@@ -16,7 +20,10 @@ export class Ink {
 			const [start = 0, length = 0] = element.dataset.t!.split(' ').map(Number)
 			return { element, start, end: start + length, filled: 'fill' in element.dataset }
 		})
+		this.wipe = svg.cloneNode() as SVGSVGElement
+		this.wipe.classList.add('wipe')
 		this.#eraser = svg.querySelector<SVGElement>('.eraser')!
+		this.wipe.append(this.#eraser)
 		this.total = this.#strokes.at(-1)?.end ?? 0
 	}
 
@@ -70,7 +77,7 @@ export class Ink {
 			const now = await new Promise(requestAnimationFrame)
 			if (signal.aborted) return
 			// A hidden tab pauses the pen instead of skipping ahead.
-			this.seek(this.#at + Math.min(64, Math.max(0, now - last)))
+			if (!this.paused) this.seek(this.#at + Math.min(64, Math.max(0, now - last)))
 			last = now
 		}
 	}

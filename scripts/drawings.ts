@@ -286,7 +286,7 @@ if (import.meta.main) {
 	for (const entry of list) index.push({ ...entry, ...await prepare(entry.name) })
 	const about = await prepare('about')
 	writeFileSync(join(ready, 'index.json'), `{"about":${JSON.stringify(about)},"drawings":[\n${index.map(drawing => JSON.stringify(drawing)).join(',\n')}\n]}\n`)
-	inPage.alphabet = [...letters].map(([letter, shapes]) => `<g id="l${letter}">${[...shapes].map(shape => `<path d="${shape}"/>`).join('')}</g>`).join('')
+	inPage.alphabet = [...letters].map(([letter, shapes]) => `<path id="l${letter}" d="${[...shapes].join('')}"/>`).join('')
 	const greeted = new Set<string>()
 	for (const { name, tags } of index) {
 		if (greeted.size && tags.every(tag => greeted.has(tag))) continue

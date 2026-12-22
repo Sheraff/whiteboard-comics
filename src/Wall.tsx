@@ -1,11 +1,16 @@
 import { createSignal, For, onSettled, Show, useContext } from 'solid-js'
 import { about, drawings, fileOf, readable, shareOf, type Item } from './drawings.ts'
-import { InPage, Letters } from './InPage.tsx'
+import { InPage, Letters, lighten, lightenCard } from './InPage.tsx'
 import { drawingHref } from './routes.ts'
 import { SiteContext } from './site.ts'
 
 export default function Wall() {
 	const site = useContext(SiteContext)
+	onSettled(() => {
+		const controller = new AbortController()
+		void lighten(controller.signal)
+		return () => controller.abort()
+	})
 	return (
 		<main class="wall">
 			<Show when={site.inPage.size}><Letters /></Show>
@@ -28,7 +33,11 @@ function Card(props: { item: Item, label: string, hidden: boolean, greets?: bool
 	onSettled(() => {
 		if (!props.greets) return
 		const controller = new AbortController()
-		void scene.greet(card, props.item, controller.signal).then(() => setGreeting(false))
+		void scene.greet(card, props.item, controller.signal).then(async () => {
+			setGreeting(false)
+			const drawing = card.querySelector('.complete')
+			if (drawing && !controller.signal.aborted) await lightenCard(drawing)
+		})
 		return () => controller.abort()
 	})
 

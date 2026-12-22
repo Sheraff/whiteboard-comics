@@ -3,9 +3,9 @@ import { expect, test, type Page } from './setup.ts'
 const HAPPY = '/expected_happiness=f(happiness)'
 const board = (page: Page) => page.getByRole('dialog')
 const card = (page: Page, path: string) => page.locator(`.card[href="${path}"]`)
-const drawings = (page: Page) => page.locator('.stage svg')
+const drawings = (page: Page) => page.locator('.stage svg:not(.wipe)')
 /** How many pen strokes are finished or under way. */
-const drawn = (page: Page) => page.locator('.stage svg').evaluate(svg => [...svg.querySelectorAll<SVGElement>('[data-t]')].filter(stroke => stroke.style.visibility !== 'hidden').length)
+const drawn = (page: Page) => page.locator('.stage svg:not(.wipe)').evaluate(svg => [...svg.querySelectorAll<SVGElement>('[data-t]')].filter(stroke => stroke.style.visibility !== 'hidden').length)
 const path = (page: Page) => page.evaluate(() => location.pathname + location.search)
 
 /** Nothing of the board is left behind, and the wall can be used again. */
@@ -82,7 +82,7 @@ test('closing while drawing finishes the drawing on the way', async ({ page }) =
 	const counts = page.evaluate(() => new Promise<number[]>(resolve => {
 		const counts: number[] = []
 		const look = () => {
-			const svg = document.querySelector('.stage svg')
+			const svg = document.querySelector('.stage svg:not(.wipe)')
 			if (!svg) return resolve(counts)
 			counts.push([...svg.querySelectorAll<SVGElement>('[data-t]')].filter(stroke => stroke.style.visibility !== 'hidden').length)
 			requestAnimationFrame(look)
@@ -167,7 +167,7 @@ for (const wall of ['/', '/?tag=money']) test(`the drawing that greets visitors 
 	const href = await first.getAttribute('href')
 	await first.click()
 	await page.addStyleTag({ content: '.icon { display: none !important }' })
-	const finished = () => expect.poll(() => page.locator('.stage svg').evaluate(svg => svg.querySelectorAll('[data-t][style]:not([style=""])').length), { timeout: 12_000 }).toBe(0)
+	const finished = () => expect.poll(() => page.locator('.stage svg:not(.wipe)').evaluate(svg => svg.querySelectorAll('[data-t][style]:not([style=""])').length), { timeout: 12_000 }).toBe(0)
 	await expect(board(page)).toHaveClass(/ready/)
 	await finished()
 	const doubles = await page.evaluate(() => {

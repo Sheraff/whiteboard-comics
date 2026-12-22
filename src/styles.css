@@ -25,11 +25,6 @@ body {
 	background: var(--wall);
 }
 
-/* The wall stays where it is behind the board. */
-:root:has(.board:not([hidden])) {
-	overflow: hidden;
-}
-
 :root:has(.board.ready) {
 	background: #fff;
 }
@@ -233,7 +228,7 @@ button {
 .card {
 	display: grid;
 	place-items: center;
-	overflow: hidden;
+	contain: strict; /* what changes in one card is no reason to look at the others */
 	background: #fff;
 	box-shadow: 0 3px 12px var(--shade);
 	transition: box-shadow .2s, scale .2s;
@@ -323,6 +318,9 @@ button {
 	position: fixed;
 	inset: 0;
 	z-index: 3;
+	/* Keeps the wall still behind the board. Locking the page's own scroll would repaint all of it. */
+	overflow: hidden;
+	overscroll-behavior: contain;
 	outline: 0;
 	touch-action: pan-y pinch-zoom;
 
@@ -345,6 +343,7 @@ button {
 	background: #fff;
 	box-shadow: 0 10px 40px #4b2d6540;
 	transform-origin: 0 0;
+	will-change: transform;
 }
 
 .stage {
@@ -358,6 +357,7 @@ button {
 		left: 0;
 		overflow: visible;
 		transform-origin: 0 0;
+		will-change: transform; /* a layer of its own, moved without being redrawn */
 	}
 
 	text {

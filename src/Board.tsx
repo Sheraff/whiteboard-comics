@@ -3,6 +3,9 @@ import { fileOf, readable, type Item } from './drawings.ts'
 import { drawingHref, wallHref } from './routes.ts'
 import { SiteContext } from './site.ts'
 
+/** Keys that would scroll the wall behind the board. */
+const scrolls = new Set([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'])
+
 export default function Board() {
 	const site = useContext(SiteContext)
 	const { scene } = site
@@ -18,10 +21,10 @@ export default function Board() {
 	onSettled(() => scene.attach({ board, sheet, stage }))
 	createEffect(() => site.open(), scene.show, { defer: true })
 	createEffect(() => scene.phase() !== 'closed', open => { if (open) board.focus({ preventScroll: true }) })
-	createEffect(() => item()?.pen, pen => { if (pen) document.documentElement.style.setProperty('--pen', pen) })
 
 	const onKeyDown = (event: KeyboardEvent) => {
 		if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+		if (scrolls.has(event.key) && !(event.target as Element).closest('a')) event.preventDefault()
 		if (event.key === 'Escape') close()
 		if (event.key === 'ArrowLeft') go(site.newer())
 		if (event.key === 'ArrowRight') go(site.older())

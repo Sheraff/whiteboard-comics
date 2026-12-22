@@ -11,7 +11,7 @@ export default function Bar() {
 	createEffect(() => site.tag(), () => menu.hidePopover(), { defer: true })
 	return (
 		<header class="bar">
-			<a href="/" aria-label="Whiteboard Comics, all graphs"><Logo /></a>
+			<a href="/" aria-label="Whiteboard Comics, all graphs"><Logo pen={site.pen()} /></a>
 			<div class="filter">
 				<button popovertarget="tags">
 					<Show when={site.tag()} fallback="all graphs">{tag => <>{tag()} {site.listed().length}</>}</Show>

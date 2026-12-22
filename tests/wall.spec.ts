@@ -18,11 +18,19 @@ test.describe('without JavaScript', () => {
 test('the latest drawing draws itself, then becomes an ordinary card', async ({ page }) => {
 	await page.goto('/')
 	const latest = cards(page).first()
-	const hidden = () => latest.locator('svg').evaluate(svg => svg.querySelectorAll('[style*="hidden"]').length)
+	const hidden = () => latest.evaluate(card => card.querySelectorAll('[style*="hidden"]').length)
 	expect(await hidden()).toBeGreaterThan(5)
 	await expect(latest).not.toHaveClass(/greeting/, { timeout: 10_000 })
 	expect(await hidden()).toBe(0)
-	await expect(latest.locator('svg')).toBeVisible()
+	await expect(latest.locator('img')).toBeVisible()
+})
+
+test('the page gets light once it is quiet', async ({ page }) => {
+	await page.goto('/?tag=money')
+	await expect(cards(page).last().locator('img')).toBeVisible()
+	await expect(page.locator('.letters, svg.light')).toHaveCount(0)
+	await expect(cards(page).locator('img')).toHaveCount(count('money') - 1) // the first one is still drawing
+	expect(await page.evaluate(() => document.querySelectorAll('.card:not(.greeting) *').length)).toBeLessThan(CARDS * 2)
 })
 
 test('cards glide all the way to their new place', async ({ page }) => {
@@ -107,6 +115,6 @@ test('nothing is wider than a phone', async ({ page }) => {
 test('with reduced motion, the latest drawing is simply there', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' })
 	await page.goto('/')
-	await expect(cards(page).first().locator('svg')).toBeVisible()
+	await expect(cards(page).first().locator('svg, img')).toBeVisible()
 	await expect(page.locator('.card [style*="hidden"]')).toHaveCount(0)
 })
