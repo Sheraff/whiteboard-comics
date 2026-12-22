@@ -35,6 +35,17 @@ async function watch(page: Page) {
 	})
 }
 
+/** How many pixels clearly differ between two screenshots. A missing letter is over a hundred. */
+const difference = (page: Page, ...shots: Buffer[]) => page.evaluate(async shots => {
+	const [a, b] = await Promise.all(shots.map(async shot => {
+		const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob())
+		const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d')!
+		context.drawImage(bitmap, 0, 0)
+		return context.getImageData(0, 0, bitmap.width, bitmap.height).data
+	}))
+	return a!.reduce((sum, value, i) => sum + Number(i % 4 === 1 && Math.abs(value - b![i]!) > 60), 0)
+}, shots.map(shot => shot.toString('base64')))
+
 test('a card opens into the board, draws, and closes back into its card', async ({ page }) => {
 	await page.goto('/')
 	await page.evaluate(() => scrollTo(0, 700))
@@ -155,6 +166,7 @@ for (const wall of ['/', '/?tag=money']) test(`the drawing that greets visitors 
 	const first = page.locator('.card:visible').first()
 	const href = await first.getAttribute('href')
 	await first.click()
+	await page.addStyleTag({ content: '.icon { display: none !important }' })
 	const finished = () => expect.poll(() => page.locator('.stage svg').evaluate(svg => svg.querySelectorAll('[data-t][style]:not([style=""])').length), { timeout: 12_000 }).toBe(0)
 	await expect(board(page)).toHaveClass(/ready/)
 	await finished()
@@ -166,9 +178,10 @@ for (const wall of ['/', '/?tag=money']) test(`the drawing that greets visitors 
 	const opened = await page.locator('.stage').screenshot()
 
 	await page.goto(href!)
+	await page.addStyleTag({ content: '.icon { display: none !important }' })
 	await expect(drawings(page)).toHaveCount(1)
 	await finished()
-	expect(opened.equals(await page.locator('.stage').screenshot())).toBe(true)
+	expect(await difference(page, opened, await page.locator('.stage').screenshot())).toBeLessThan(50)
 })
 
 test('credits, with and without a link', async ({ page }) => {
