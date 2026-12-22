@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
+import { sameShape } from './drawings.ts'
 import { drawings, readList } from './list.ts'
 
 const list = readList()
@@ -35,7 +36,7 @@ test('the alphabet covers every character used in a drawing', () => {
 	for (const { name } of list) {
 		for (const [text] of read(`source/${name}.svg`).matchAll(/<text[\s\S]*?<\/text>/g)) {
 			const plain = text.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>')
-			for (const char of plain.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"'))
+			for (const char of [...plain].map(sameShape))
 				if (char.trim() && !alphabet.has(char)) missing.add(`${char} in ${name}`)
 		}
 	}

@@ -66,6 +66,8 @@ src/
   middleware.ts  health, feed, sitemap
 ```
 
+Read `node_modules/solid-js/skills/solid-2.0/SKILL.md` before writing components: Solid 2 is neither React nor Solid 1.
+
 Solid owns the page and its state. `scene.ts` and `drawing.ts` are plain TypeScript carried over from the prototype: they run every frame and have to be interruptible, so they stay outside the component tree.
 
 ## Steps
@@ -74,8 +76,9 @@ Each step ends with something that can be checked.
 
 1. **Clean start (done).** Create `main` from `v2` for its history, remove all of the old app's code and move the drawings, alphabet and list into place. Set up Solid, Vite, TypeScript and Vitest.
    *Done when* an empty server-rendered page builds, type-checks and runs.
-2. **Drawings.** Write `pnpm drawings`, replacing `prototype/build.ts`, which no longer runs because its inputs moved. The prototype page itself still works. Redraw `&`, `{`, `}`, `'` and `"`, whose shapes differ from the font.
-   *Done when* all 191 finished drawings match the raw font text within a set pixel tolerance, checked by a test.
+2. **Drawings (done).** `pnpm drawings` writes the finished files in about 3 seconds.
+   *Checked by* a test that compares every finished drawing with its original and fails if a single pen stroke is missing or misplaced.
+   The nine drawings with an ampersand are skipped: the alphabet has a real one, the font has a looped plus sign.
 3. **Wall.** Grid, permanent bar, filter, and the latest drawing drawing itself.
    *Done when* `/` and `/?tag=money` arrive complete from the server and the filter animates.
 4. **Board.** Opening, closing, previous/next, swipe, keyboard, back button and direct links.
@@ -107,6 +110,6 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 ## Before going live
 
 - [x] **Address:** `comics.sheraff.dev`, which already resolves to bee.
-- [ ] **Revoke the CloudConvert key.** It is in the public history of `master`.
+- [x] **Revoke the CloudConvert key.** It is in the public history of `master`.
 - [ ] **Make `main` the default branch on GitHub.** Keep `master`: it holds the only complete set of Illustrator files in this repo.
 - [ ] **Write the About text.** The prototype's is a placeholder.
