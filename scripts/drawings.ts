@@ -144,7 +144,7 @@ function finish({ source, id, alphabet, shapes, size, longest }: { source: strin
 					const flat = [a, d].every(n => Math.abs(n - 1) < 1e-3) && [b, c].every(n => Math.abs(n) < 1e-3)
 					glyph.strokes.forEach((stroke, i) => {
 						const name = `${id}-${key.codePointAt(0)!.toString(36)}${i}`
-						used.set(name, `<clipPath id="${name}c"><path d="${stroke.clip}"/></clipPath><path id="${name}" clip-path="url(#${name}c)" stroke-width="6" pathLength="1" d="${stroke.pen}"/>`)
+						used.set(name, `<clipPath id="${name}c"><path d="${stroke.clip}"/></clipPath><path id="${name}" clip-path="url(#${name}c)" stroke-width="6" pathLength="1" data-l="${round(measure(stroke.pen), 1)}" d="${stroke.pen}"/>`)
 						items.push({
 							group: text.parentElement!, pen, letter: true, filled: false,
 							ms: 10 + measure(stroke.pen) * .6,
@@ -177,6 +177,7 @@ function finish({ source, id, alphabet, shapes, size, longest }: { source: strin
 			element: make('path', {
 				d,
 				pathLength: filled ? undefined : '1',
+				'data-l': filled ? undefined : round(shape.getTotalLength(), 1),
 				stroke: stroke === 'none' ? undefined : stroke,
 				fill: filled ? fill : undefined,
 				'stroke-width': stroke === 'none' ? undefined : round(parseFloat(style.strokeWidth)),
@@ -241,7 +242,7 @@ function lighten(svg: string, letters: Map<string, Set<string>>) {
 		.replace(/<defs>[\s\S]*?<\/defs>/, '')
 		.replace(/<g class="text"[\s\S]*?<\/g>/, '')
 		.replace(/<path class="eraser"[^>]*>/, '')
-		.replace(/ (data-t|data-fill|pathLength)="[^"]*"/g, '')
+		.replace(/ (data-t|data-l|data-fill|pathLength)="[^"]*"/g, '')
 		.split('\n')
 		.map(line => {
 			const [, letter, piece, pen, place] = line.match(/^<use href="#[^"-]+-([^"]+)(\d)" stroke="([^"]+)" ?([^>]*)\/>$/) ?? []

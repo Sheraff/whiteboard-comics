@@ -1,4 +1,5 @@
 import { about, drawings, readable } from './drawings.ts'
+import { animationOf } from './animations.ts'
 import { addressOf, describe, NAME, ORIGIN, shareImage } from './meta.ts'
 
 const escape = (text: string) => text.replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`)
@@ -15,7 +16,7 @@ export const rss = () => `${DECLARATION}
 <atom:link href="${ORIGIN}/rss" rel="self" type="application/rss+xml"/>
 ${drawings.slice(0, 50).map(drawing => {
 	const [title, address] = [escape(readable(drawing.name)), escape(addressOf(drawing))]
-	const html = `<p><a href="${address}"><img src="${escape(shareImage(drawing.name))}" width="1200" height="630" alt="${title}"></a></p><p>${escape(describe(drawing))}</p>`
+	const html = `<p><a href="${address}"><img src="${escape(animationOf(drawing.name)?.gif ?? shareImage(drawing.name))}" width="1200" height="630" alt="${title}"></a></p><p>${escape(describe(drawing))}</p>`
 	return `<item>
 <title>${title}</title>
 <link>${address}</link>

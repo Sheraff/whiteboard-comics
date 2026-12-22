@@ -71,6 +71,9 @@ src/
   scene.ts       zoom, wipe, draw, interruptions
   ink.ts         plays one SVG's timeline
   middleware.ts  health, feed, sitemap
+server/
+  start.ts       the site, with the maker of animations beside it
+  animate.ts  frame.ts
 tests/           browser tests
 ```
 
@@ -102,7 +105,7 @@ This follows `tiny-clock` and `minifolio`:
 
 - A push to `main` runs Hive's shared `deploy.yml`, which builds the image, tests it under Hive's constraints and publishes `ghcr.io/sheraff/whiteboard-comics:main`.
 - Hive picks it up automatically.
-- The container runs as UID 1000 with a read-only filesystem, no volume and no secrets.
+- The container runs as UID 1000 with a read-only filesystem, no secrets, and one volume for the animations. That volume is a cache: it is left out of backups and can be emptied.
 - The app is added on bee with `hive new`, previewed with `--dry-run` before anything is applied. Its zone is `shared`, next to the other two small public apps.
 
 Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnpm drawings`, push.
@@ -110,8 +113,7 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 ## Left out on purpose
 
 - Dark mode, sidebar, speed control, replay button, AMP pages
-- Error reports, visit logs and uploads from visitors' browsers
-- GIF and MP4 versions. Share images are still PNGs.
+- Error reports, visit logs, and GIFs made by visitors' browsers
 - Scheduled releases. Pushing a drawing publishes it.
 - The service worker and v2's idle-time loading. Small, cached files make them unnecessary.
 
@@ -125,4 +127,5 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 ## After going live
 
 - [x] **Loading.** The first 40 cards come inside the page: their letters refer to one shared alphabet, and `<NoHydration>` keeps them out of the script. The first paint has no empty cards. The complete files of those cards are fetched once the page is idle, so that opening one stays instant.
+- [x] **Animated share images.** While the site runs, `server/animate.ts` makes a GIF and an MP4 for every drawing that has none, at the lowest priority. They are named after the content of the drawing, so only new or corrected drawings need work, and chat apps never show an outdated one. GIF beats WebP and AVIF on these flat colours. Its first frame is the finished drawing, for apps that do not animate. The MP4 is for iMessage. Until an animation exists, links show a still.
 - [ ] **Contact.** The About board links to GitHub issues, since `contact@whiteboard-comics.com` stopped working with its domain.

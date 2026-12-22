@@ -5,7 +5,7 @@ export const ORIGIN = 'https://comics.sheraff.dev'
 export const NAME = 'Whiteboard Comics'
 const DESCRIPTION = 'Animated graphs about life, depression, relationships, existential crises and being human'
 
-export type Meta = { title: string, description: string, url: string, image: string }
+export type Meta = { title: string, description: string, url: string, /** The drawing to show with a link. */ drawing: string }
 
 export const shareImage = (name: string) => `${ORIGIN}/share${drawingHref(name)}.png`
 export const addressOf = (item: Item) => ORIGIN + drawingHref(item.name)
@@ -24,15 +24,15 @@ export function metaOf(route: Route): Meta {
 			title: `${readable(route.drawing.name)} · ${NAME}`,
 			description: describe(route.drawing),
 			url: addressOf(route.drawing),
-			image: shareImage(route.drawing.name),
+			drawing: route.drawing.name,
 		}
-		case 'about': return { title: `About · ${NAME}`, description: DESCRIPTION, url: addressOf(about), image: shareImage('about') }
-		case 'missing': return { title: `Nothing here · ${NAME}`, description: DESCRIPTION, url: ORIGIN, image: shareImage(drawings[0]!.name) }
+		case 'about': return { title: `About · ${NAME}`, description: DESCRIPTION, url: addressOf(about), drawing: 'about' }
+		case 'missing': return { title: `Nothing here · ${NAME}`, description: DESCRIPTION, url: ORIGIN, drawing: drawings[0]!.name }
 		case 'wall': return {
 			title: route.tag ? `Graphs about ${route.tag} · ${NAME}` : NAME,
 			description: DESCRIPTION,
 			url: ORIGIN + wallHref(route.tag),
-			image: shareImage(drawings.find(({ tags }) => !route.tag || tags.includes(route.tag))!.name),
+			drawing: drawings.find(({ tags }) => !route.tag || tags.includes(route.tag))!.name,
 		}
 	}
 }

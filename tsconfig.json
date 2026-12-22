@@ -20,5 +20,5 @@
 		"noFallthroughCasesInSwitch": true,
 		"noUncheckedSideEffectImports": true
 	},
-	"include": ["src", "scripts", "tests", "*.config.ts"]
+	"include": ["src", "scripts", "server", "tests", "*.config.ts"]
 }

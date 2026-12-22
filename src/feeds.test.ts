@@ -21,12 +21,12 @@ test('the feed holds the latest drawings', () => {
 test('what a page says about itself', () => {
 	const meta = (path: string) => metaOf(parse(new URL(path, ORIGIN)))
 	expect(meta('/').title).toBe('Whiteboard Comics')
-	expect(meta('/?tag=money')).toMatchObject({ title: 'Graphs about money · Whiteboard Comics', image: `${ORIGIN}/share/${encodeURI('defund→blame→privatise')}.png` })
+	expect(meta('/?tag=money')).toMatchObject({ title: 'Graphs about money · Whiteboard Comics', drawing: 'defund→blame→privatise' })
 	expect(meta('/relationships=f(reciprocity_of_care)')).toEqual({
 		title: 'Relationships = f(reciprocity of care) · Whiteboard Comics',
 		description: 'A graph about relationships and morality, drawn on a whiteboard. Inspired by Indexed.',
 		url: `${ORIGIN}/relationships=f(reciprocity_of_care)`,
-		image: `${ORIGIN}/share/relationships=f(reciprocity_of_care).png`,
+		drawing: 'relationships=f(reciprocity_of_care)',
 	})
 	expect(describe(findDrawing('toothpaste=f(time)')!)).toBe('A graph, drawn on a whiteboard. By Chaz Hutton.')
 })

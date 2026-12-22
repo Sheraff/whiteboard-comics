@@ -9,7 +9,7 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build && node scripts/share.ts",
-		"start": "node dist/server/node.js",
+		"start": "node server/start.ts",
 		"check": "tsc",
 		"test": "vitest run",
 		"test:browser": "playwright test",
@@ -24,15 +24,15 @@
 		}
 	},
 	"dependencies": {
-		"@fontsource/permanent-marker": "^5.3.1",
-		"@solidjs/web": "^2.0.6",
-		"solid-js": "^2.0.6"
+		"@resvg/resvg-js": "^2.6.2"
 	},
 	"devDependencies": {
+		"@fontsource/permanent-marker": "^5.3.1",
 		"@playwright/test": "^1.66.1",
-		"@resvg/resvg-js": "^2.6.2",
 		"@solidjs/vite-plugin": "^3.0.1",
+		"@solidjs/web": "^2.0.6",
 		"@types/node": "^26.6.12",
+		"solid-js": "^2.0.6",
 		"typescript": "^7.1.2",
 		"vite": "^8.4.5",
 		"vitest": "^5.1.2"
