@@ -9,7 +9,10 @@ const readLength = (tag: string) => Number(tag.match(/ data-l="([\d.]+)"/)?.[1])
 
 const readTime = (line: string) => line.match(/ data-t="(\d+) (\d+)"/)?.slice(1).map(Number) as [start: number, length: number] | undefined
 
-/** Turns a finished drawing into pictures of itself, at any moment of its timeline. */
+/**
+ * Turns a finished drawing into pictures of itself, at any moment of its timeline. The site only needs the
+ * last one, for its share images. Bloodink, which makes the animations, is tested against the others.
+ */
 export function framesOf(svg: string) {
 	const pens = new Map([...svg.matchAll(/<path id="([^"]+)"[^>]*>/g)].map(([tag, id]) => [id!, readLength(tag)]))
 	const lines = svg
@@ -28,7 +31,7 @@ export function framesOf(svg: string) {
 	return {
 		duration: Math.max(...lines.map(({ time }) => time ? time[0] + time[1] : 0)),
 
-		/** Mirrors Ink.seek in src/ink.ts. */
+		/** Mirrors Ink.seek in src/ink.ts. So does Bloodink. */
 		at(now = Infinity) {
 			const drawn = lines.map(({ line, time, length }) => {
 				if (!time || now >= time[0] + time[1]) return line

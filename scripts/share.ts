@@ -1,7 +1,7 @@
 // Makes the still pictures shown next to a link until its animation exists. Part of pnpm build.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { framesOf } from '../server/frame.ts'
+import { framesOf } from './frame.ts'
 import { drawings, readList } from './list.ts'
 
 const folder = join(import.meta.dirname, '../dist/client/share')
