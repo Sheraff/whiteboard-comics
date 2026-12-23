@@ -60,6 +60,7 @@ drawings/
   ready/         generated: finished SVGs, light versions for the page, index
 scripts/
   drawings.ts    source -> ready
+  share.ts  frame.ts  the still share images, part of the build
 src/
   App.tsx        wall and board, always mounted together
   InPage.tsx     the first cards' drawings, rendered by the server only
@@ -73,7 +74,6 @@ src/
   middleware.ts  health, feed, sitemap
 server/
   start.ts       the site, with the maker of animations beside it
-  animate.ts  frame.ts
 tests/           browser tests
 ```
 
@@ -127,6 +127,6 @@ Adding a drawing later means: export the SVG, add a line to `list.tsv`, run `pnp
 ## After going live
 
 - [x] **Loading.** The first 40 cards come inside the page: their letters refer to one shared alphabet, and `<NoHydration>` keeps them out of the script. The first paint has no empty cards. The complete files of those cards are fetched once the page is idle, so that opening one stays instant.
-- [x] **Animated share images.** While the site runs, `server/animate.ts` makes a GIF and an MP4 for every drawing that has none, at the lowest priority. They are named after the content of the drawing, so only new or corrected drawings need work, and chat apps never show an outdated one. GIF beats WebP and AVIF on these flat colours. Its first frame is the finished drawing, for apps that do not animate. The MP4 is for iMessage. Until an animation exists, links show a still.
+- [x] **Animated share images.** While the site runs, [Bloodink](https://github.com/Sheraff/bloodink) makes a GIF and an MP4 for every drawing that has none, at the lowest priority. It draws only the ink that is new in each frame, so all of them take seconds and a few MB of memory. They are named after the content of the drawing, so only new or corrected drawings need work, and chat apps never show an outdated one. GIF beats WebP and AVIF on these flat colours. Its first frame is the finished drawing, for apps that do not animate. The MP4 is for iMessage. Until an animation exists, links show a still.
 - [x] **Frames.** Almost all main-thread time was painting, not script. Cards are isolated from each other (`contain: strict`), the drawings inside the page become single images once it is quiet (5,200 elements down to under 500), the ink on the board is a layer that moves without being redrawn, with the eraser on a layer of its own, and nothing locks the page's scroll, because that repaints the whole wall.
 - [ ] **Contact.** The About board links to GitHub issues, since `contact@whiteboard-comics.com` stopped working with its domain.

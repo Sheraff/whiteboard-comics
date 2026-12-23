@@ -20,7 +20,7 @@ test('a drawing gets its animation, and shared links use it from then on', async
 	const from = mkdtempSync(join(tmpdir(), 'drawings-'))
 	mkdirSync(ANIMATIONS, { recursive: true })
 	copyFileSync(join(assets, file), join(from, file))
-	execFileSync('node', ['server/animate.ts', from, ANIMATIONS])
+	execFileSync('bloodink', [from, ANIMATIONS])
 
 	const [gif, mp4] = [await content('og:image'), await content('og:video')]
 	expect(gif).toBe(`${ORIGIN}/animated/${file.replace('.svg', '.gif')}`)

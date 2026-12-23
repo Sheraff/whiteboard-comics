@@ -3,7 +3,7 @@ import { basename, join } from 'node:path'
 import { fileOf } from './drawings.ts'
 import { ORIGIN } from './meta.ts'
 
-// Server only. The folder is filled by server/animate.ts, and may be emptied at any time.
+// Server only. The folder is filled by Bloodink, see server/start.ts, and may be emptied at any time.
 const folder = process.env.ANIMATIONS
 const types: Record<string, string> = { gif: 'image/gif', mp4: 'video/mp4' }
 
