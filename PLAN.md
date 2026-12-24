@@ -18,7 +18,7 @@ Checked on 22 December 2026.
 
 The prototype sends all 191 drawings at once, then rewrites their text into pen strokes in the browser. The real site does that work once, on the development machine.
 
-`pnpm drawings` opens each Illustrator export in headless Chrome and writes one SVG holding:
+`pnpm drawings` runs [Ductus](https://github.com/Sheraff/ductus) on all Illustrator exports. For each it writes one SVG holding:
 
 - the drawing, with every letter already made of positioned, masked pen strokes
 - the length of every stroke and the start and end time of its animation
@@ -32,7 +32,7 @@ The same file serves both places:
 
 The card and the board can no longer disagree about a letter, the browser measures nothing, and the wall stays light. The estimated size is 11 KB per drawing (median, Brotli), 22 KB for the largest, and 2.2 MB for someone who scrolls past every drawing.
 
-The results are committed, so the Docker build does not need Chrome. `minifolio` treats its images and PDF the same way.
+The results are committed, so the Docker build does not need Ductus. `minifolio` treats its images and PDF the same way.
 
 ## URLs
 
@@ -59,7 +59,8 @@ drawings/
   list.tsv       dates, tags, credits (today's data/graph_list.tsv)
   ready/         generated: finished SVGs, light versions for the page, index
 scripts/
-  drawings.ts    source -> ready
+  drawings.ts    the types of what Ductus writes to ready
+  page.ts        the drawings' font in Chrome, for the tests
   share.ts  frame.ts  the still share images, part of the build
 src/
   App.tsx        wall and board, always mounted together
@@ -87,7 +88,7 @@ Each step ends with something that can be checked.
 
 1. **Clean start (done).** Create `main` from `v2` for its history, remove all of the old app's code and move the drawings, alphabet and list into place. Set up Solid, Vite, TypeScript and Vitest.
    *Done when* an empty server-rendered page builds, type-checks and runs.
-2. **Drawings (done).** `pnpm drawings` writes the finished files in about 3 seconds.
+2. **Drawings (done).** `pnpm drawings` writes the finished files, in less than a second since Ductus replaced Chrome.
    *Checked by* a test that compares every finished drawing with its original and fails if a single pen stroke is missing or misplaced.
    The nine drawings with an ampersand are skipped: the alphabet has a real one, the font has a looped plus sign.
 3. **Wall (done).** Grid, permanent bar, filter, and the latest drawing drawing itself.
