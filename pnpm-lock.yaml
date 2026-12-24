@@ -194,6 +194,9 @@ importers:
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
+      '@sheraff/ductus':
+        specifier: github:Sheraff/ductus#semver:^0.1.1
+        version: https://codeload.github.com/Sheraff/ductus/tar.gz/5f738e77431a4be28ba6f0270ec3cab7e94f776b
       '@solidjs/vite-plugin':
         specifier: ^3.0.1
         version: 3.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@8.4.5(@types/node@26.6.12))
@@ -448,6 +451,13 @@ packages:
 
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
+
+  '@sheraff/ductus@https://codeload.github.com/Sheraff/ductus/tar.gz/5f738e77431a4be28ba6f0270ec3cab7e94f776b':
+    resolution: {gitHosted: true, integrity: sha512-8IHiBKAa/ozWV3CyFyegcPnRBHywBns7DwiCb5R/pqUD3fjQ26vjCnFcbFzxRqho0uMcw3+Sm404J0+Tbp2krw==, tarball: https://codeload.github.com/Sheraff/ductus/tar.gz/5f738e77431a4be28ba6f0270ec3cab7e94f776b}
+    version: 0.1.1
+    cpu: [x64]
+    os: [linux]
+    hasBin: true
 
   '@solidjs/compiler-darwin-arm64@2.0.5':
     resolution: {integrity: sha512-tLgxHCOfuNcRqbxKyEKIlzKz5hHQajt3zhmQwgV+i4tMSYS/ZrYvToqn3lXC1NUy6jiXZnZeNvwr1b3MJ7Bokw==}
@@ -1264,6 +1274,8 @@ snapshots:
     optional: true
 
   '@rolldown/pluginutils@1.1.2': {}
+
+  '@sheraff/ductus@https://codeload.github.com/Sheraff/ductus/tar.gz/5f738e77431a4be28ba6f0270ec3cab7e94f776b': {}
 
   '@solidjs/compiler-darwin-arm64@2.0.5':
     optional: true

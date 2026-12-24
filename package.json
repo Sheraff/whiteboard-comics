@@ -13,7 +13,7 @@
 		"check": "tsc",
 		"test": "vitest run",
 		"test:browser": "playwright test",
-		"drawings": "node scripts/drawings.ts"
+		"drawings": "ductus drawings"
 	},
 	"packageManager": "pnpm@12.29.0",
 	"devEngines": {
@@ -27,6 +27,7 @@
 		"@fontsource/permanent-marker": "^5.3.1",
 		"@playwright/test": "^1.66.1",
 		"@resvg/resvg-js": "^2.6.2",
+		"@sheraff/ductus": "github:Sheraff/ductus#semver:^0.1.1",
 		"@solidjs/vite-plugin": "^3.0.1",
 		"@solidjs/web": "^2.0.6",
 		"@types/node": "^26.6.12",

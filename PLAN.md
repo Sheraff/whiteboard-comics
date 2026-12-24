@@ -59,7 +59,7 @@ drawings/
   list.tsv       dates, tags, credits (today's data/graph_list.tsv)
   ready/         generated: finished SVGs, light versions for the page, index
 scripts/
-  drawings.ts    source -> ready, with Ductus
+  drawings.ts    the types of what Ductus writes to ready
   page.ts        the drawings' font in Chrome, for the tests
   share.ts  frame.ts  the still share images, part of the build
 src/

@@ -17,6 +17,6 @@ pnpm test           # the drawings and the data
 pnpm test:browser   # the site, in Chrome
 ```
 
-`pnpm drawings` runs [Ductus](https://github.com/Sheraff/ductus), which it downloads the first time (Linux on x86-64 only). The tests need Chrome. The animations for shared links are made by the running site, and need [`bloodink`](https://github.com/Sheraff/bloodink/releases) on the `PATH`. The design and its reasons are in [PLAN.md](PLAN.md).
+`pnpm drawings` runs [Ductus](https://github.com/Sheraff/ductus), which needs Linux on x86-64. The tests need Chrome. The animations for shared links are made by the running site, and need [`bloodink`](https://github.com/Sheraff/bloodink/releases) on the `PATH`. The design and its reasons are in [PLAN.md](PLAN.md).
 
 The original site and its Illustrator files are on the `master` branch.
