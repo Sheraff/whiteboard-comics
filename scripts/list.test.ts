@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
-import { sameShape } from './drawings.ts'
 import { drawings, readList } from './list.ts'
 
 const list = readList()
 const read = (path: string) => readFileSync(join(drawings, path), 'utf8')
+/** The alphabet's own names for characters the font has several shapes of. */
+const sameShape = (char: string) => ({ '‘': "'", '’': "'", '”': '"' })[char] ?? char.toLowerCase()
 
 test('the list is newest first, and nothing is dated in the future', () => {
 	expect(list.map(entry => entry.release)).toEqual(list.map(entry => entry.release).sort().reverse())
