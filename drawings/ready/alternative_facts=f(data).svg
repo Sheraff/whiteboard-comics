@@ -2,11 +2,11 @@
 <path d="M35.3,49.27L35.3,383.95" pathLength="1" data-l="334.7" stroke="#000000" stroke-width="7" data-t="0 364"/>
 <path d="M12.8,361.95L478.49,361.95" pathLength="1" data-l="465.7" stroke="#000000" stroke-width="7" data-t="414 443"/>
 <path d="M12.8,71.27 35.3,49.27 57.8,71.27" pathLength="1" data-l="62.9" stroke="#000000" stroke-width="7" data-t="907 133"/>
-<use href="#d139runi-3d0" stroke="#000000" x="30.6" y="7.72" data-t="1041 12"/>
-<use href="#d139runi-3d1" stroke="#000000" x="30.6" y="7.72" data-t="1052 9"/>
+<use href="#d139runi-3d0" stroke="#000000" x="30.7" y="7.57" data-t="1041 12"/>
+<use href="#d139runi-3d1" stroke="#000000" x="30.7" y="7.57" data-t="1052 9"/>
 <path d="M456.49,339.45 478.49,361.95 456.49,384.45" pathLength="1" data-l="62.9" stroke="#000000" stroke-width="7" data-t="1111 133"/>
-<use href="#d139runi-3c0" stroke="#000000" x="490.4" y="342.82" data-t="1245 12"/>
-<use href="#d139runi-3c1" stroke="#000000" x="490.4" y="342.82" data-t="1257 11"/>
+<use href="#d139runi-3c0" stroke="#000000" x="490.5" y="342.82" data-t="1245 12"/>
+<use href="#d139runi-3c1" stroke="#000000" x="490.5" y="342.82" data-t="1257 11"/>
 <path d="M50.05,341.27c0.37,0.71,1.61,0.66,1.92-0.08c0.31-0.74-0.53-1.66-1.29-1.42" pathLength="1" data-l="4.7" stroke="#602D91" stroke-width="7" data-t="1413 28"/>
 <path d="M79.43,337.57c1.24,0.4,2.58-1.2,1.96-2.35c-1.13-0.57-2.7,0.28-2.86,1.53" pathLength="1" data-l="7.5" stroke="#602D91" stroke-width="7" data-t="1491 37"/>
 <path d="M66.8,312.04c0.91,0.77,2.27,0.97,3.35,0.48c0.56-0.89-0.06-2.26-1.09-2.44" pathLength="1" data-l="6.7" stroke="#602D91" stroke-width="7" data-t="1578 35"/>
@@ -50,68 +50,68 @@
 <path d="M353.14,83.31c-1.13,1.13,0.3,3.48,1.82,2.99s1.33-3.23-0.25-3.49" pathLength="1" data-l="9.1" stroke="#602D91" stroke-width="7" data-t="4747 42"/>
 <path d="M388.66,103.81c1.09,1.29,3.65,0.43,3.73-1.26c-0.5-0.03-0.99-0.07-1.49-0.1" pathLength="1" data-l="6.4" stroke="#602D91" stroke-width="7" data-t="4839 34"/>
 <path d="M48.23,350.97c144.79-87.04,281.05-188.24,406.23-301.7" pathLength="1" data-l="506.8" stroke="#00A9A3" stroke-width="7" data-t="5017 467"/>
-<use href="#d139runi-300" stroke="#00A9A3" x="345.65" y="-4.93" data-t="5595 14"/>
-<use href="#d139runi-2x0" stroke="#00A9A3" x="362.03" y="-4.93" data-t="5609 10"/>
-<use href="#d139runi-320" stroke="#00A9A3" x="371.37" y="-4.68" data-t="5619 15"/>
-<use href="#d139runi-321" stroke="#00A9A3" x="371.37" y="-4.68" data-t="5634 11"/>
-<use href="#d139runi-2t0" stroke="#00A9A3" x="388.95" y="-4.43" data-t="5645 13"/>
-<use href="#d139runi-2t1" stroke="#00A9A3" x="388.95" y="-4.43" data-t="5658 9"/>
-<use href="#d139runi-2t2" stroke="#00A9A3" x="388.95" y="-4.43" data-t="5667 8"/>
-<use href="#d139runi-2p0" stroke="#00A9A3" x="404.46" y="-4.93" data-t="5675 16"/>
-<use href="#d139runi-2p1" stroke="#00A9A3" x="404.46" y="-4.93" data-t="5691 9"/>
-<use href="#d139runi-360" stroke="#00A9A3" x="422.57" y="-4.68" data-t="5700 17"/>
-<use href="#d139runi-361" stroke="#00A9A3" x="422.57" y="-4.68" data-t="5717 9"/>
-<use href="#d139runi-360" stroke="#00A9A3" x="450.56" y="-4.68" data-t="5726 17"/>
-<use href="#d139runi-361" stroke="#00A9A3" x="450.56" y="-4.68" data-t="5742 9"/>
-<use href="#d139runi-2t0" stroke="#00A9A3" x="467.44" y="-4.43" data-t="5751 13"/>
-<use href="#d139runi-2t1" stroke="#00A9A3" x="467.44" y="-4.43" data-t="5764 9"/>
-<use href="#d139runi-2t2" stroke="#00A9A3" x="467.44" y="-4.43" data-t="5774 8"/>
-<use href="#d139runi-2v0" stroke="#00A9A3" x="483.95" y="-4.68" data-t="5782 18"/>
-<use href="#d139runi-360" stroke="#00A9A3" x="503.23" y="-4.68" data-t="5800 17"/>
-<use href="#d139runi-361" stroke="#00A9A3" x="503.23" y="-4.68" data-t="5817 9"/>
-<use href="#d139runi-2t0" stroke="#00A9A3" x="520.11" y="-4.43" data-t="5826 13"/>
-<use href="#d139runi-2t1" stroke="#00A9A3" x="520.11" y="-4.43" data-t="5839 9"/>
-<use href="#d139runi-2t2" stroke="#00A9A3" x="520.11" y="-4.43" data-t="5848 8"/>
-<use href="#d139runi-370" stroke="#00A9A3" x="536.88" y="-4.43" data-t="5856 17"/>
-<use href="#d139runi-370" stroke="#00A9A3" x="551.13" y="-4.43" data-t="5873 17"/>
-<use href="#d139runi-2x0" stroke="#00A9A3" x="565.03" y="-4.93" data-t="5891 10"/>
-<use href="#d139runi-330" stroke="#00A9A3" x="574.53" y="-4.43" data-t="5901 20"/>
-<use href="#d139runi-320" stroke="#00A9A3" x="593.09" y="-4.68" data-t="5921 15"/>
-<use href="#d139runi-321" stroke="#00A9A3" x="593.09" y="-4.68" data-t="5935 11"/>
+<use href="#d139runi-300" stroke="#00A9A3" x="345.65" y="-4.68" data-t="5595 14"/>
+<use href="#d139runi-2x0" stroke="#00A9A3" x="362.08" y="-4.98" data-t="5609 10"/>
+<use href="#d139runi-320" stroke="#00A9A3" x="371.32" y="-4.53" data-t="5619 15"/>
+<use href="#d139runi-321" stroke="#00A9A3" x="371.32" y="-4.53" data-t="5634 11"/>
+<use href="#d139runi-2t0" stroke="#00A9A3" x="388.95" y="-4.18" data-t="5645 13"/>
+<use href="#d139runi-2t1" stroke="#00A9A3" x="388.95" y="-4.18" data-t="5658 9"/>
+<use href="#d139runi-2t2" stroke="#00A9A3" x="388.95" y="-4.18" data-t="5667 8"/>
+<use href="#d139runi-2p0" stroke="#00A9A3" x="404.41" y="-4.63" data-t="5675 16"/>
+<use href="#d139runi-2p1" stroke="#00A9A3" x="404.41" y="-4.63" data-t="5691 9"/>
+<use href="#d139runi-360" stroke="#00A9A3" x="422.52" y="-4.68" data-t="5700 17"/>
+<use href="#d139runi-361" stroke="#00A9A3" x="422.52" y="-4.68" data-t="5717 9"/>
+<use href="#d139runi-360" stroke="#00A9A3" x="450.51" y="-4.68" data-t="5726 17"/>
+<use href="#d139runi-361" stroke="#00A9A3" x="450.51" y="-4.68" data-t="5742 9"/>
+<use href="#d139runi-2t0" stroke="#00A9A3" x="467.44" y="-4.18" data-t="5751 13"/>
+<use href="#d139runi-2t1" stroke="#00A9A3" x="467.44" y="-4.18" data-t="5764 9"/>
+<use href="#d139runi-2t2" stroke="#00A9A3" x="467.44" y="-4.18" data-t="5774 8"/>
+<use href="#d139runi-2v0" stroke="#00A9A3" x="483.8" y="-4.68" data-t="5782 18"/>
+<use href="#d139runi-360" stroke="#00A9A3" x="503.18" y="-4.68" data-t="5800 17"/>
+<use href="#d139runi-361" stroke="#00A9A3" x="503.18" y="-4.68" data-t="5817 9"/>
+<use href="#d139runi-2t0" stroke="#00A9A3" x="520.11" y="-4.18" data-t="5826 13"/>
+<use href="#d139runi-2t1" stroke="#00A9A3" x="520.11" y="-4.18" data-t="5839 9"/>
+<use href="#d139runi-2t2" stroke="#00A9A3" x="520.11" y="-4.18" data-t="5848 8"/>
+<use href="#d139runi-370" stroke="#00A9A3" x="536.88" y="-4.58" data-t="5856 17"/>
+<use href="#d139runi-370" stroke="#00A9A3" x="551.13" y="-4.58" data-t="5873 17"/>
+<use href="#d139runi-2x0" stroke="#00A9A3" x="565.08" y="-4.98" data-t="5891 10"/>
+<use href="#d139runi-330" stroke="#00A9A3" x="574.48" y="-4.33" data-t="5901 20"/>
+<use href="#d139runi-320" stroke="#00A9A3" x="593.04" y="-4.53" data-t="5921 15"/>
+<use href="#d139runi-321" stroke="#00A9A3" x="593.04" y="-4.53" data-t="5935 11"/>
 <path d="M509.54,34.16c21.06-0.28,42.13-0.56,63.19-0.84c-8.9-0.36-17.82-0.02-26.66,1.01c-2.77,0.32-5.63,0.75-7.95,2.3 c-2.32,1.54-3.92,4.53-3,7.16c1.97,5.69,12.03,3.95,14.66,9.36c1.88,3.85-1.78,8.39-5.87,9.68c-4.09,1.29-8.53,0.62-12.76,1.33 c-15.83,2.66-22.67,22.29-36.93,29.67c-13.28,6.87-31.81-0.24-37.09-14.23" pathLength="1" data-l="242.7" stroke="#000000" stroke-width="7" data-t="6091 300"/>
 <path d="M452.69,88.52c0.53-4.11,1.05-8.23,1.58-12.34c4.41,1.35,8.81,2.69,13.22,4.04" pathLength="1" data-l="26.3" stroke="#000000" stroke-width="7" data-t="6441 79"/>
 <path d="M74.92,82.81c85.29,76.33,180.37,140.79,275.12,205c29.77,20.17,59.54,40.35,89.32,60.52" pathLength="1" data-l="451.3" stroke="#F4783B" stroke-width="7" data-t="6664 435"/>
-<use href="#d139runi-2p0" stroke="#F4783B" x="378.57" y="198.71" data-t="7099 16"/>
-<use href="#d139runi-2p1" stroke="#F4783B" x="378.57" y="198.71" data-t="7115 9"/>
-<use href="#d139runi-300" stroke="#F4783B" x="397.18" y="198.71" data-t="7124 14"/>
-<use href="#d139runi-380" stroke="#F4783B" x="411.11" y="199.21" data-t="7138 11"/>
-<use href="#d139runi-381" stroke="#F4783B" x="411.11" y="199.21" data-t="7149 11"/>
-<use href="#d139runi-2t0" stroke="#F4783B" x="425.6" y="199.21" data-t="7160 13"/>
-<use href="#d139runi-2t1" stroke="#F4783B" x="425.6" y="199.21" data-t="7174 9"/>
-<use href="#d139runi-2t2" stroke="#F4783B" x="425.6" y="199.21" data-t="7183 8"/>
-<use href="#d139runi-360" stroke="#F4783B" x="441.08" y="198.96" data-t="7191 17"/>
-<use href="#d139runi-361" stroke="#F4783B" x="441.08" y="198.96" data-t="7207 9"/>
-<use href="#d139runi-320" stroke="#F4783B" x="457.69" y="198.96" data-t="7216 15"/>
-<use href="#d139runi-321" stroke="#F4783B" x="457.69" y="198.96" data-t="7231 11"/>
-<use href="#d139runi-2p0" stroke="#F4783B" x="474.81" y="198.71" data-t="7242 16"/>
-<use href="#d139runi-2p1" stroke="#F4783B" x="474.81" y="198.71" data-t="7258 9"/>
-<use href="#d139runi-380" stroke="#F4783B" x="491.89" y="199.21" data-t="7267 11"/>
-<use href="#d139runi-381" stroke="#F4783B" x="491.89" y="199.21" data-t="7277 11"/>
-<use href="#d139runi-2x0" stroke="#F4783B" x="506.61" y="198.71" data-t="7289 10"/>
-<use href="#d139runi-3a0" stroke="#F4783B" x="516.95" y="199.46" data-t="7299 11"/>
-<use href="#d139runi-3a1" stroke="#F4783B" x="516.95" y="199.46" data-t="7310 10"/>
-<use href="#d139runi-2t0" stroke="#F4783B" x="531.11" y="199.21" data-t="7320 13"/>
-<use href="#d139runi-2t1" stroke="#F4783B" x="531.11" y="199.21" data-t="7333 9"/>
-<use href="#d139runi-2t2" stroke="#F4783B" x="531.11" y="199.21" data-t="7342 8"/>
-<use href="#d139runi-2u0" stroke="#F4783B" x="558.31" y="198.96" data-t="7350 11"/>
-<use href="#d139runi-2u1" stroke="#F4783B" x="558.31" y="198.96" data-t="7361 9"/>
-<use href="#d139runi-2u2" stroke="#F4783B" x="558.31" y="198.96" data-t="7370 10"/>
-<use href="#d139runi-2p0" stroke="#F4783B" x="571.75" y="198.71" data-t="7380 16"/>
-<use href="#d139runi-2p1" stroke="#F4783B" x="571.75" y="198.71" data-t="7396 9"/>
-<use href="#d139runi-2r0" stroke="#F4783B" x="589.59" y="198.96" data-t="7405 15"/>
-<use href="#d139runi-380" stroke="#F4783B" x="606.13" y="199.21" data-t="7420 11"/>
-<use href="#d139runi-381" stroke="#F4783B" x="606.13" y="199.21" data-t="7430 11"/>
-<use href="#d139runi-370" stroke="#F4783B" x="621.34" y="199.21" data-t="7442 17"/>
+<use href="#d139runi-2p0" stroke="#F4783B" x="378.52" y="199.01" data-t="7099 16"/>
+<use href="#d139runi-2p1" stroke="#F4783B" x="378.52" y="199.01" data-t="7115 9"/>
+<use href="#d139runi-300" stroke="#F4783B" x="397.18" y="198.96" data-t="7124 14"/>
+<use href="#d139runi-380" stroke="#F4783B" x="411.01" y="199.11" data-t="7138 11"/>
+<use href="#d139runi-381" stroke="#F4783B" x="411.01" y="199.11" data-t="7149 11"/>
+<use href="#d139runi-2t0" stroke="#F4783B" x="425.6" y="199.46" data-t="7160 13"/>
+<use href="#d139runi-2t1" stroke="#F4783B" x="425.6" y="199.46" data-t="7174 9"/>
+<use href="#d139runi-2t2" stroke="#F4783B" x="425.6" y="199.46" data-t="7183 8"/>
+<use href="#d139runi-360" stroke="#F4783B" x="441.03" y="198.96" data-t="7191 17"/>
+<use href="#d139runi-361" stroke="#F4783B" x="441.03" y="198.96" data-t="7207 9"/>
+<use href="#d139runi-320" stroke="#F4783B" x="457.64" y="199.11" data-t="7216 15"/>
+<use href="#d139runi-321" stroke="#F4783B" x="457.64" y="199.11" data-t="7231 11"/>
+<use href="#d139runi-2p0" stroke="#F4783B" x="474.76" y="199.01" data-t="7242 16"/>
+<use href="#d139runi-2p1" stroke="#F4783B" x="474.76" y="199.01" data-t="7258 9"/>
+<use href="#d139runi-380" stroke="#F4783B" x="491.79" y="199.11" data-t="7267 11"/>
+<use href="#d139runi-381" stroke="#F4783B" x="491.79" y="199.11" data-t="7277 11"/>
+<use href="#d139runi-2x0" stroke="#F4783B" x="506.66" y="198.66" data-t="7289 10"/>
+<use href="#d139runi-3a0" stroke="#F4783B" x="516.95" y="199.41" data-t="7299 11"/>
+<use href="#d139runi-3a1" stroke="#F4783B" x="516.95" y="199.41" data-t="7310 10"/>
+<use href="#d139runi-2t0" stroke="#F4783B" x="531.11" y="199.46" data-t="7320 13"/>
+<use href="#d139runi-2t1" stroke="#F4783B" x="531.11" y="199.46" data-t="7333 9"/>
+<use href="#d139runi-2t2" stroke="#F4783B" x="531.11" y="199.46" data-t="7342 8"/>
+<use href="#d139runi-2u0" stroke="#F4783B" x="558.36" y="198.96" data-t="7350 11"/>
+<use href="#d139runi-2u1" stroke="#F4783B" x="558.36" y="198.96" data-t="7361 9"/>
+<use href="#d139runi-2u2" stroke="#F4783B" x="558.36" y="198.96" data-t="7370 10"/>
+<use href="#d139runi-2p0" stroke="#F4783B" x="571.7" y="199.01" data-t="7380 16"/>
+<use href="#d139runi-2p1" stroke="#F4783B" x="571.7" y="199.01" data-t="7396 9"/>
+<use href="#d139runi-2r0" stroke="#F4783B" x="589.59" y="198.91" data-t="7405 15"/>
+<use href="#d139runi-380" stroke="#F4783B" x="606.03" y="199.11" data-t="7420 11"/>
+<use href="#d139runi-381" stroke="#F4783B" x="606.03" y="199.11" data-t="7430 11"/>
+<use href="#d139runi-370" stroke="#F4783B" x="621.34" y="199.06" data-t="7442 17"/>
 <path d="M384.07,236.36c21.65,0.63,43.3,1.27,64.95,1.9c-14.11-1.75-28.55-0.76-42.28,2.9c-2.42,0.65-4.9,1.42-6.77,3.09 s-2.93,4.48-1.88,6.75c1.88,4.05,8.3,3.39,11.18,6.8c2.73,3.24,0.63,8.59-3.02,10.73c-3.65,2.15-8.14,2.04-12.38,1.96 c-13.12-0.24-26.26,0.45-39.28,2.06" pathLength="1" data-l="200.6" stroke="#000000" stroke-width="7" data-t="7603 268"/>
 <path d="M358.48,264.36c-2.34,3.01-4.67,6.02-7.01,9.03c4.96,0.52,9.71,2.84,13.15,6.44" pathLength="1" data-l="26.4" stroke="#000000" stroke-width="7" data-t="7921 79"/>
 <g class="text" fill="transparent" font-family="Permanent Marker"><text transform="matrix(1 0 0 1 29.35 34.72)" font-size="30.74"><tspan x="0" y="0">y</tspan></text><text transform="matrix(1 0 0 1 491.15 369.57)" font-size="30.74"><tspan x="0" y="0">x</tspan></text><text transform="matrix(1 0 0 1 345.15 22.32)" font-size="30.74"><tspan x="0" y="0">linear regression</tspan></text><text transform="matrix(1 0 0 1 378.82 225.96)" font-size="30.74"><tspan x="0" y="0">alternative facts</tspan></text></g>

@@ -3,56 +3,56 @@
 <path d="M25.5,68 48,46 70.5,68" pathLength="1" data-l="62.9" stroke="#000000" stroke-width="7" data-t="471 176"/>
 <path d="M25.5,197.7L377.8,197.7" pathLength="1" data-l="352.3" stroke="#000000" stroke-width="7" data-t="794 495"/>
 <path d="M355.8,175.2 377.8,197.7 355.8,220.2" pathLength="1" data-l="62.9" stroke="#000000" stroke-width="7" data-t="1436 176"/>
-<use href="#dnfrssa-2t0" stroke="#000000" x="286.35" y="224.28" data-t="1759 17"/>
-<use href="#dnfrssa-2t1" stroke="#000000" x="286.35" y="224.28" data-t="1776 12"/>
-<use href="#dnfrssa-2t2" stroke="#000000" x="286.35" y="224.28" data-t="1789 10"/>
-<use href="#dnfrssa-2u0" stroke="#000000" x="302.11" y="224.03" data-t="1799 14"/>
-<use href="#dnfrssa-2u1" stroke="#000000" x="302.11" y="224.03" data-t="1813 12"/>
-<use href="#dnfrssa-2u2" stroke="#000000" x="302.11" y="224.03" data-t="1825 13"/>
-<use href="#dnfrssa-2u0" stroke="#000000" x="316.08" y="224.03" data-t="1838 14"/>
-<use href="#dnfrssa-2u1" stroke="#000000" x="316.08" y="224.03" data-t="1852 12"/>
-<use href="#dnfrssa-2u2" stroke="#000000" x="316.08" y="224.03" data-t="1864 13"/>
-<use href="#dnfrssa-330" stroke="#000000" x="330.82" y="224.28" data-t="1877 27"/>
-<use href="#dnfrssa-360" stroke="#000000" x="349.4" y="224.03" data-t="1904 22"/>
-<use href="#dnfrssa-361" stroke="#000000" x="349.4" y="224.03" data-t="1926 12"/>
-<use href="#dnfrssa-380" stroke="#000000" x="366.04" y="224.28" data-t="1938 14"/>
-<use href="#dnfrssa-381" stroke="#000000" x="366.04" y="224.28" data-t="1952 15"/>
-<use href="#dnfrssa-370" stroke="#000000" x="22.15" y="9.76" data-t="1967 23"/>
-<use href="#dnfrssa-390" stroke="#000000" x="36.64" y="9.26" data-t="1989 22"/>
-<use href="#dnfrssa-2r0" stroke="#000000" x="53.11" y="9.51" data-t="2011 19"/>
-<use href="#dnfrssa-2r0" stroke="#000000" x="68.59" y="9.51" data-t="2031 19"/>
-<use href="#dnfrssa-2t0" stroke="#000000" x="84.42" y="9.76" data-t="2050 17"/>
-<use href="#dnfrssa-2t1" stroke="#000000" x="84.42" y="9.76" data-t="2068 12"/>
-<use href="#dnfrssa-2t2" stroke="#000000" x="84.42" y="9.76" data-t="2080 10"/>
-<use href="#dnfrssa-370" stroke="#000000" x="101.04" y="9.76" data-t="2090 23"/>
-<use href="#dnfrssa-370" stroke="#000000" x="115.29" y="9.76" data-t="2113 23"/>
+<use href="#dnfrssa-2t0" stroke="#000000" x="286.35" y="224.53" data-t="1759 17"/>
+<use href="#dnfrssa-2t1" stroke="#000000" x="286.35" y="224.53" data-t="1776 12"/>
+<use href="#dnfrssa-2t2" stroke="#000000" x="286.35" y="224.53" data-t="1789 10"/>
+<use href="#dnfrssa-2u0" stroke="#000000" x="302.16" y="224.03" data-t="1799 14"/>
+<use href="#dnfrssa-2u1" stroke="#000000" x="302.16" y="224.03" data-t="1813 12"/>
+<use href="#dnfrssa-2u2" stroke="#000000" x="302.16" y="224.03" data-t="1825 13"/>
+<use href="#dnfrssa-2u0" stroke="#000000" x="316.13" y="224.03" data-t="1838 14"/>
+<use href="#dnfrssa-2u1" stroke="#000000" x="316.13" y="224.03" data-t="1852 12"/>
+<use href="#dnfrssa-2u2" stroke="#000000" x="316.13" y="224.03" data-t="1864 13"/>
+<use href="#dnfrssa-330" stroke="#000000" x="330.77" y="224.38" data-t="1877 27"/>
+<use href="#dnfrssa-360" stroke="#000000" x="349.35" y="224.03" data-t="1904 22"/>
+<use href="#dnfrssa-361" stroke="#000000" x="349.35" y="224.03" data-t="1926 12"/>
+<use href="#dnfrssa-380" stroke="#000000" x="365.94" y="224.18" data-t="1938 14"/>
+<use href="#dnfrssa-381" stroke="#000000" x="365.94" y="224.18" data-t="1952 15"/>
+<use href="#dnfrssa-370" stroke="#000000" x="22.15" y="9.61" data-t="1967 23"/>
+<use href="#dnfrssa-390" stroke="#000000" x="36.69" y="9.31" data-t="1989 22"/>
+<use href="#dnfrssa-2r0" stroke="#000000" x="53.11" y="9.46" data-t="2011 19"/>
+<use href="#dnfrssa-2r0" stroke="#000000" x="68.59" y="9.46" data-t="2031 19"/>
+<use href="#dnfrssa-2t0" stroke="#000000" x="84.42" y="10.01" data-t="2050 17"/>
+<use href="#dnfrssa-2t1" stroke="#000000" x="84.42" y="10.01" data-t="2068 12"/>
+<use href="#dnfrssa-2t2" stroke="#000000" x="84.42" y="10.01" data-t="2080 10"/>
+<use href="#dnfrssa-370" stroke="#000000" x="101.04" y="9.61" data-t="2090 23"/>
+<use href="#dnfrssa-370" stroke="#000000" x="115.29" y="9.61" data-t="2113 23"/>
 <path d="M68.8,177.7c55.1-21.5,110.5-42.2,165.9-62.8c34.5-12.9,69-25.7,103.5-38.6" pathLength="1" data-l="287.9" stroke="#ED7C31" stroke-width="7" data-t="2327 439"/>
-<use href="#dnfrssa-2t0" stroke="#ED7C31" x="356.06" y="32.53" data-t="2765 17"/>
-<use href="#dnfrssa-2t1" stroke="#ED7C31" x="356.06" y="32.53" data-t="2783 12"/>
-<use href="#dnfrssa-2t2" stroke="#ED7C31" x="356.06" y="32.53" data-t="2795 10"/>
-<use href="#dnfrssa-3c0" stroke="#ED7C31" x="371.07" y="32.53" data-t="2805 16"/>
-<use href="#dnfrssa-3c1" stroke="#ED7C31" x="371.07" y="32.53" data-t="2822 15"/>
-<use href="#dnfrssa-340" stroke="#ED7C31" x="388.14" y="32.53" data-t="2836 25"/>
-<use href="#dnfrssa-2t0" stroke="#ED7C31" x="403.75" y="32.53" data-t="2861 17"/>
-<use href="#dnfrssa-2t1" stroke="#ED7C31" x="403.75" y="32.53" data-t="2879 12"/>
-<use href="#dnfrssa-2t2" stroke="#ED7C31" x="403.75" y="32.53" data-t="2891 10"/>
-<use href="#dnfrssa-2r0" stroke="#ED7C31" x="419.12" y="32.28" data-t="2901 19"/>
-<use href="#dnfrssa-380" stroke="#ED7C31" x="435.5" y="32.53" data-t="2921 14"/>
-<use href="#dnfrssa-381" stroke="#ED7C31" x="435.5" y="32.53" data-t="2935 15"/>
-<use href="#dnfrssa-2t0" stroke="#ED7C31" x="449.98" y="32.53" data-t="2950 17"/>
-<use href="#dnfrssa-2t1" stroke="#ED7C31" x="449.98" y="32.53" data-t="2967 12"/>
-<use href="#dnfrssa-2t2" stroke="#ED7C31" x="449.98" y="32.53" data-t="2979 10"/>
-<use href="#dnfrssa-2s0" stroke="#ED7C31" x="465.75" y="32.28" data-t="2990 24"/>
-<use href="#dnfrssa-330" stroke="#ED7C31" x="356.56" y="62.53" data-t="3014 27"/>
-<use href="#dnfrssa-390" stroke="#ED7C31" x="376.07" y="62.03" data-t="3040 22"/>
-<use href="#dnfrssa-380" stroke="#ED7C31" x="393" y="62.53" data-t="3062 14"/>
-<use href="#dnfrssa-381" stroke="#ED7C31" x="393" y="62.53" data-t="3076 15"/>
-<use href="#dnfrssa-2r0" stroke="#ED7C31" x="406.97" y="62.28" data-t="3091 19"/>
-<use href="#dnfrssa-330" stroke="#ED7C31" x="423.75" y="62.53" data-t="3111 27"/>
-<use href="#dnfrssa-310" stroke="#ED7C31" x="443.33" y="62.03" data-t="3137 30"/>
-<use href="#dnfrssa-2t0" stroke="#ED7C31" x="467.59" y="62.53" data-t="3167 17"/>
-<use href="#dnfrssa-2t1" stroke="#ED7C31" x="467.59" y="62.53" data-t="3185 12"/>
-<use href="#dnfrssa-2t2" stroke="#ED7C31" x="467.59" y="62.53" data-t="3197 10"/>
+<use href="#dnfrssa-2t0" stroke="#ED7C31" x="356.06" y="32.78" data-t="2765 17"/>
+<use href="#dnfrssa-2t1" stroke="#ED7C31" x="356.06" y="32.78" data-t="2783 12"/>
+<use href="#dnfrssa-2t2" stroke="#ED7C31" x="356.06" y="32.78" data-t="2795 10"/>
+<use href="#dnfrssa-3c0" stroke="#ED7C31" x="371.17" y="32.53" data-t="2805 16"/>
+<use href="#dnfrssa-3c1" stroke="#ED7C31" x="371.17" y="32.53" data-t="2822 15"/>
+<use href="#dnfrssa-340" stroke="#ED7C31" x="387.99" y="32.48" data-t="2836 25"/>
+<use href="#dnfrssa-2t0" stroke="#ED7C31" x="403.75" y="32.78" data-t="2861 17"/>
+<use href="#dnfrssa-2t1" stroke="#ED7C31" x="403.75" y="32.78" data-t="2879 12"/>
+<use href="#dnfrssa-2t2" stroke="#ED7C31" x="403.75" y="32.78" data-t="2891 10"/>
+<use href="#dnfrssa-2r0" stroke="#ED7C31" x="419.12" y="32.23" data-t="2901 19"/>
+<use href="#dnfrssa-380" stroke="#ED7C31" x="435.4" y="32.43" data-t="2921 14"/>
+<use href="#dnfrssa-381" stroke="#ED7C31" x="435.4" y="32.43" data-t="2935 15"/>
+<use href="#dnfrssa-2t0" stroke="#ED7C31" x="449.98" y="32.78" data-t="2950 17"/>
+<use href="#dnfrssa-2t1" stroke="#ED7C31" x="449.98" y="32.78" data-t="2967 12"/>
+<use href="#dnfrssa-2t2" stroke="#ED7C31" x="449.98" y="32.78" data-t="2979 10"/>
+<use href="#dnfrssa-2s0" stroke="#ED7C31" x="465.85" y="32.43" data-t="2990 24"/>
+<use href="#dnfrssa-330" stroke="#ED7C31" x="356.51" y="62.63" data-t="3014 27"/>
+<use href="#dnfrssa-390" stroke="#ED7C31" x="376.12" y="62.08" data-t="3040 22"/>
+<use href="#dnfrssa-380" stroke="#ED7C31" x="392.9" y="62.43" data-t="3062 14"/>
+<use href="#dnfrssa-381" stroke="#ED7C31" x="392.9" y="62.43" data-t="3076 15"/>
+<use href="#dnfrssa-2r0" stroke="#ED7C31" x="406.97" y="62.23" data-t="3091 19"/>
+<use href="#dnfrssa-330" stroke="#ED7C31" x="423.7" y="62.63" data-t="3111 27"/>
+<use href="#dnfrssa-310" stroke="#ED7C31" x="443.23" y="61.98" data-t="3137 30"/>
+<use href="#dnfrssa-2t0" stroke="#ED7C31" x="467.59" y="62.78" data-t="3167 17"/>
+<use href="#dnfrssa-2t1" stroke="#ED7C31" x="467.59" y="62.78" data-t="3185 12"/>
+<use href="#dnfrssa-2t2" stroke="#ED7C31" x="467.59" y="62.78" data-t="3197 10"/>
 <path d="M76,158.4c0.2,0.9,1.4,1.3,2.1,0.8c-0.1-0.7-0.2-1.5-0.3-2.2" pathLength="1" data-l="4.8" stroke="#F4BB3A" stroke-width="7" data-t="3398 38"/>
 <path d="M106.5,151.8c0.1-0.5,0.3-1,0.4-1.4" pathLength="1" data-l="1.5" stroke="#F4BB3A" stroke-width="7" data-t="3502 18"/>
 <path d="M97.4,179.1c0.5-1.3-0.1-2.9-1.4-3.4" pathLength="1" data-l="4.1" stroke="#F4BB3A" stroke-width="7" data-t="3586 34"/>
@@ -97,21 +97,21 @@
 <path d="M331.1,118.2c0.1-0.6,0.2-1.3,0.2-1.9" pathLength="1" data-l="1.9" stroke="#F4BB3A" stroke-width="7" data-t="7375 22"/>
 <path d="M331.3,152.6c0.2-0.2,0.3-0.3,0.5-0.5" pathLength="1" data-l="0.7" stroke="#F4BB3A" stroke-width="7" data-t="7463 12"/>
 <path d="M314.3,171.5c1.1,0,2.2,0,3.3-0.1c0-0.6-0.1-1.2-0.1-1.8" pathLength="1" data-l="5.1" stroke="#F4BB3A" stroke-width="7" data-t="7541 39"/>
-<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="355.56" y="92.46" data-t="7726 21"/>
-<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="355.56" y="92.46" data-t="7748 12"/>
-<use href="#dnfrssa-2r0" stroke="#F4BB3A" x="373.4" y="92.71" data-t="7759 19"/>
-<use href="#dnfrssa-380" stroke="#F4BB3A" x="389.93" y="92.96" data-t="7779 14"/>
-<use href="#dnfrssa-381" stroke="#F4BB3A" x="389.93" y="92.96" data-t="7793 15"/>
-<use href="#dnfrssa-390" stroke="#F4BB3A" x="405.4" y="92.46" data-t="7808 22"/>
-<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="421.42" y="92.46" data-t="7830 21"/>
-<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="421.42" y="92.46" data-t="7851 12"/>
-<use href="#dnfrssa-300" stroke="#F4BB3A" x="439.54" y="92.46" data-t="7863 19"/>
-<use href="#dnfrssa-2s0" stroke="#F4BB3A" x="355.81" y="122.71" data-t="7881 24"/>
-<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="370.82" y="122.46" data-t="7905 21"/>
-<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="370.82" y="122.46" data-t="7926 12"/>
-<use href="#dnfrssa-380" stroke="#F4BB3A" x="388.65" y="122.96" data-t="7938 14"/>
-<use href="#dnfrssa-381" stroke="#F4BB3A" x="388.65" y="122.96" data-t="7952 15"/>
-<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="401.11" y="122.46" data-t="7967 21"/>
-<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="401.11" y="122.46" data-t="7988 12"/>
+<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="355.51" y="92.76" data-t="7726 21"/>
+<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="355.51" y="92.76" data-t="7748 12"/>
+<use href="#dnfrssa-2r0" stroke="#F4BB3A" x="373.4" y="92.66" data-t="7759 19"/>
+<use href="#dnfrssa-380" stroke="#F4BB3A" x="389.83" y="92.86" data-t="7779 14"/>
+<use href="#dnfrssa-381" stroke="#F4BB3A" x="389.83" y="92.86" data-t="7793 15"/>
+<use href="#dnfrssa-390" stroke="#F4BB3A" x="405.45" y="92.51" data-t="7808 22"/>
+<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="421.37" y="92.76" data-t="7830 21"/>
+<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="421.37" y="92.76" data-t="7851 12"/>
+<use href="#dnfrssa-300" stroke="#F4BB3A" x="439.54" y="92.71" data-t="7863 19"/>
+<use href="#dnfrssa-2s0" stroke="#F4BB3A" x="355.91" y="122.86" data-t="7881 24"/>
+<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="370.77" y="122.76" data-t="7905 21"/>
+<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="370.77" y="122.76" data-t="7926 12"/>
+<use href="#dnfrssa-380" stroke="#F4BB3A" x="388.55" y="122.86" data-t="7938 14"/>
+<use href="#dnfrssa-381" stroke="#F4BB3A" x="388.55" y="122.86" data-t="7952 15"/>
+<use href="#dnfrssa-2p0" stroke="#F4BB3A" x="401.06" y="122.76" data-t="7967 21"/>
+<use href="#dnfrssa-2p1" stroke="#F4BB3A" x="401.06" y="122.76" data-t="7988 12"/>
 <g class="text" fill="transparent" font-family="Permanent Marker"><text transform="matrix(1 0 0 1 286.1 251.03)" font-size="30.74"><tspan x="0" y="0">effort</tspan></text><text transform="matrix(1 0 0 1 21.15 36.51)" font-size="30.74"><tspan x="0" y="0">success</tspan></text><text transform="matrix(1 0 0 1 355.81 59.28)" font-size="30.74"><tspan x="0" y="0">expected</tspan><tspan x="0" y="30">outcome</tspan></text><text transform="matrix(1 0 0 1 355.81 119.71)" font-size="30.74"><tspan x="0" y="0">actual</tspan><tspan x="0" y="30">data</tspan></text></g>
 <path class="eraser" visibility="hidden" pathLength="1" stroke="#fff" stroke-width="120" stroke-linecap="butt" stroke-linejoin="bevel" d="M22.7,8.3 c-0.4,16.2-0.8,32.3-1.2,48.5c26-18.9,52-37.9,78-56.8c5.7,10.9-1.4,24.5-11.1,31.9s-21.9,11.2-32,18.1S38.2,69.6,42.2,81.1 c23.1-18.9,46.3-37.7,69.4-56.6c4.4-3.6,9.5-7.4,15.2-6.6c5.6,0.8,9.5,9.3,4.6,12.2c-26.6,14.6-54.2,30-70.9,55.3 c-10.1,15.2-15.5,33-20.7,50.6c-5.2,17.4-10.4,34.7-15.6,52.1c-1.7,5.8-3.4,12.2-0.7,17.6c4.6,9.1,19.2,7.9,25.9,0.3 c6.8-7.6,8-18.5,8.8-28.6c-0.8,7-1.5,14.4,0.9,21.1c2.4,6.7,8.8,12.5,15.8,11.7c6-0.7,10.7-5.9,12.6-11.7c1.9-5.8,1.5-12,1.1-18 c-1.8-26.6-3.6-53.1-5.4-79.7c10.2,44.2,31.4,85.9,61.2,120.1C128.2,169.3,112,117.6,95.7,65.9c27.9,47.1,55.8,94.2,83.6,141.2 c-3.2-49.5-19.1-98.1-45.9-139.9c28,44.1,56,88.2,84,132.3c-15.8-39.6-31.6-79.2-47.4-118.8c-1.3-3.3-2.6-6.8-1.7-10.2 c1.9-6.7,11.8-7.7,17.3-3.5c5.5,4.2,7.7,11.4,9.7,18c13.6,45.2,33.2,88.5,58.1,128.6c-15-53.8-30.1-107.5-45.1-161.3 c12.3,29.6,24.6,59.2,36.9,88.8c11.1,26.6,22.9,54.3,44.9,72.8c-16.5-49.4-33-98.7-49.5-148.1c7.2-1.2,14.5,3,19,8.8 s6.6,13.1,8.3,20.2c4.9,20.8,7.1,42.4,14.7,62.4c7.6,20,22,39,42.5,45c-10.3-23.4-20.7-46.8-31-70.2c-11.1-25.2-22.5-52.7-16.1-79.5 c26,30.5,43.4,68.2,49.7,107.8c0.7,4.5,1.3,9.1,3.6,13c2.3,3.9,6.7,6.9,11.1,6.1c4.7-0.9,7.7-5.8,8-10.6c0.3-4.7-1.5-9.3-3.2-13.8 c-13.1-33.3-26.3-66.6-39.4-100c26.9-20.3,61.1-30.7,94.8-28.5C383.7,44,371,68,367.4,93.5c25.2-25.3,51.3-51.1,84.4-64.5 c-18,25.9-36,51.8-54,77.7c17.9-13.9,35.7-27.9,53.6-41.8C461.5,56.9,476,48.9,486,57c5.9,4.8,7.1,13.7,4.4,20.7 c-2.7,7.1-8.4,12.5-14.6,16.9c-21.9,15.5-51.4,19.9-76.9,11.4c-6.8-2.3-13.4-5.4-20.5-6.6c-7.1-1.2-15.1,0-20.1,5.2 c-5.9,6.2-5.6,16.4-1.7,24c3.9,7.6,10.7,13.2,17.3,18.7c18.6-19.9,37.3-39.7,55.9-59.6c-21.3,54.8-68.8,94.4-114.3,131.6 c26-13.3,52-26.5,78-39.8c-5.9,17.4-11.7,34.7-17.6,52.1c-3.2,9.5-6.7,19.5-14.1,26.4c-7.4,6.9-19.9,9.3-27.4,2.6 c-5.5-5-6.8-13.2-11.3-19c-8.7-11.2-29.6-8.1-34.8,5.1"/></svg>
