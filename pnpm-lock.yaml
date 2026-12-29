@@ -195,8 +195,8 @@ importers:
         specifier: ^2.6.2
         version: 2.6.2
       '@sheraff/ductus':
-        specifier: github:Sheraff/ductus#semver:^0.2.4
-        version: https://codeload.github.com/Sheraff/ductus/tar.gz/aa8df57e2be03db6b811d5e9d4f7fa25c4189218
+        specifier: github:Sheraff/ductus#semver:^0.2.5
+        version: https://codeload.github.com/Sheraff/ductus/tar.gz/873d0333266b99283ab5f44878891fc72e5149eb
       '@solidjs/vite-plugin':
         specifier: ^3.0.1
         version: 3.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(vite@8.4.5(@types/node@26.6.12))
@@ -452,9 +452,9 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@sheraff/ductus@https://codeload.github.com/Sheraff/ductus/tar.gz/aa8df57e2be03db6b811d5e9d4f7fa25c4189218':
-    resolution: {gitHosted: true, integrity: sha512-q/drD1uo4x3XR4Mz8zCWvTa6utppx3xjNDFhD7+k4r+62NR7RA7mt7uoCqgd1qxgIiMegTGEvKf4w6DzhYfjwQ==, tarball: https://codeload.github.com/Sheraff/ductus/tar.gz/aa8df57e2be03db6b811d5e9d4f7fa25c4189218}
-    version: 0.2.4
+  '@sheraff/ductus@https://codeload.github.com/Sheraff/ductus/tar.gz/873d0333266b99283ab5f44878891fc72e5149eb':
+    resolution: {gitHosted: true, integrity: sha512-zZWLtlrxBo395bpUJkAytYuggIZPMbxTrfclwft1ZQ1tnDg/8ZIcU88U5nu0nne+H55cjv49bBMgbpR/7XLOPw==, tarball: https://codeload.github.com/Sheraff/ductus/tar.gz/873d0333266b99283ab5f44878891fc72e5149eb}
+    version: 0.2.5
     cpu: [x64]
     os: [linux]
     hasBin: true
@@ -1275,7 +1275,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@sheraff/ductus@https://codeload.github.com/Sheraff/ductus/tar.gz/aa8df57e2be03db6b811d5e9d4f7fa25c4189218': {}
+  '@sheraff/ductus@https://codeload.github.com/Sheraff/ductus/tar.gz/873d0333266b99283ab5f44878891fc72e5149eb': {}
 
   '@solidjs/compiler-darwin-arm64@2.0.5':
     optional: true
