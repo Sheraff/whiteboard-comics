@@ -10,8 +10,8 @@ RUN pnpm build
 
 FROM docker.io/library/node:26.14.0-alpine
 # Makes the animations. Built and released by https://github.com/Sheraff/bloodink
-ADD --chmod=755 --checksum=sha256:7f6900dd3c61869b7d6744a2fe4a1aefabd2c12e6c31ca432f154d8940e28875 \
-	https://github.com/Sheraff/bloodink/releases/download/v0.2.4/bloodink-linux-x86_64 /usr/local/bin/bloodink
+ADD --chmod=755 --checksum=sha256:0f6f5b5ab8f9d4cc8f2b606c53e5251bea672932461dae80c08895e9097991c7 \
+	https://github.com/Sheraff/bloodink/releases/download/v0.2.5/bloodink-linux-x86_64 /usr/local/bin/bloodink
 ENV NODE_ENV=production
 WORKDIR /app
 # Animations are made while the site runs, and kept in a volume mounted here.
